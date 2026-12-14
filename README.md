@@ -1,5 +1,7 @@
 # ER Diagram & SQL Migration Risk · SchemaDock
 
+[![zhiyuanvision-lang/SchemaDock MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/SchemaDock/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/SchemaDock)
+
 > **Local database ER diagram, deterministic migration risk shield (0–100 score), and `node:sqlite` savepoint dry-run sandbox for SQL DDL, Prisma, and Drizzle ORM — 100% locally.**
 
 ![SchemaDock Demo](assets/demo-schemadock-en.gif)
@@ -99,9 +101,12 @@ Optional environment variables:
 ## Pricing & Privacy
 
 - **100% Local**: Zero remote database credentials, zero cloud telemetry on schemas or SQL, zero native C++ addons.
-- **7-Day Free Trial**: Full functionality for 7 days, then one-time Pro purchase (¥59.9 / $29.9, no subscription).
-  - The 7 days start the first time you run a feature (`inspect`, `audit`, `dryrun`, `seed`, an MCP tool call, or a Studio action). `install`, `version`, `--help` and just opening the Studio do not start it. The start time is kept in `SCHEMADOCK_HOME/trial-start` (default `~/.schemadock`; if that folder cannot be written, the system temp folder).
-  - Pricing follows the edition: the China edition shows Chinese and ¥59.9, the international edition English and $29.9. The edition is picked from your computer's time zone and language; set `SCHEMADOCK_LOCALE=zh` or `en` to choose.
+- **Try before you subscribe**: the built-in example in the Studio runs without Pro and without signing in, so you see the full ER diagram, migration audit, dry-run and seed SQL first. Running it on your own schema and SQL needs Pro.
+- **Pro subscription with a 7-day free trial**: SchemaDock's tools (`inspect`, `audit`, `dryrun`, `seed`, the MCP tools and the Studio actions) need Pro. Pro is a subscription: ¥3.9 / month in mainland China (WeChat Pay) or $19.9 / year elsewhere (card), renewing automatically.
+  - First-time subscribers get a 7-day free trial: you sign the WeChat auto-renewal contract or enter a card, nothing is charged that day, and the first charge comes 7 days later. Cancel during the trial and you pay nothing; cancel any time later and access lasts to the end of the paid period.
+  - There is no trial without an account: sign in from the Studio (`schemadock serve --open`) to subscribe. `install`, `version`, `--help` and opening the Studio need no account. Without Pro a command exits with code `2` and prints `proRequired` plus how to subscribe; nothing is analyzed.
+  - Pricing follows the edition: the China edition shows Chinese and ¥3.9 / month, the international edition English and $19.9 / year. The edition is picked from your computer's time zone and language; set `SCHEMADOCK_LOCALE=zh` or `en` to choose.
+  - Earlier one-time purchases remain valid forever.
 
 ## Links
 

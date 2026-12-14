@@ -20,5 +20,5 @@ SchemaDock keeps database inspection, migration auditing, and SQL testing 100% o
 ## Privacy & Pricing
 
 - 100% local schema parsing and `node:sqlite` execution; schemas and queries never leave your computer.
-- 7-day full free trial, then one-time Pro purchase (¥59.9 / $29.9, no subscription).
+- Pro subscription: ¥3.9 / month in mainland China (WeChat Pay) or $19.9 / year elsewhere (card). New subscribers get a 7-day free trial (nothing is charged until day 7); cancel any time.
 - Documentation: https://zhiyuanv.com/schemadock.html · Privacy Policy: https://zhiyuanv.com/software.html#schemadock-privacy

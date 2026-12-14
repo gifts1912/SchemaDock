@@ -4,6 +4,6 @@
 
 - 100% 本机执行，基于 Node.js 内置 `node:sqlite`，零云端外传与零原生编译依赖
 - 6 大高危迁移拦截与 `EXPLAIN QUERY PLAN` 全表扫描预警
-- 7 天全功能免费试用，到期后 ¥59.9 / $29.9 一次买断
+- Pro 为连续包月 ¥3.9 / 月（海外 $19.9 / 年），新用户首次订阅免费试用 7 天，可随时取消
 
 官网：https://zhiyuanv.com/schemadock.html

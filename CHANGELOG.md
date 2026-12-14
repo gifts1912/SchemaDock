@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (2026-12-14)
+- Pro is now a subscription: ¥3.9 / month in mainland China or $19.9 / year elsewhere, with a 7-day free trial for new subscribers (nothing is charged until day 7). The trial without an account is gone, and one-time purchase is no longer sold; earlier one-time purchases remain valid forever.
+- Without Pro, commands answer `proRequired` and say how to subscribe (they used to say the trial had ended).
+
 ## 0.1.2 (2026-12-12)
 
 - The first paid command says the trial has started. Broken SQL scores as dangerous, and a statement that is not a table scan is not flagged as one.
