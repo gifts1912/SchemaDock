@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 (2026-12-15)
+
+- Domestic edition detection now selects Domestic (¥3.9 / month, WeChat Pay) whenever Chinese appears anywhere in the OS preferred language list (macOS `AppleLanguages`, Windows `User Profile\Languages` / `LocaleName`, Linux `LANGUAGE`), even when not the primary language, with `navigator.languages` fallback in client scripts.
+- Replaced the paywall and account panel bundle link with NoteRecall cross-promotion (`https://www.zhiyuanv.com/noterecall.html`).
+
 ## 0.1.3 (2026-12-14)
 - Pro is now a subscription: ¥3.9 / month in mainland China or $19.9 / year elsewhere, with a 7-day free trial for new subscribers (nothing is charged until day 7). The trial without an account is gone, and one-time purchase is no longer sold; earlier one-time purchases remain valid forever.
 - Without Pro, commands answer `proRequired` and say how to subscribe (they used to say the trial had ended).
