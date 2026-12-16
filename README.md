@@ -1,6 +1,6 @@
 # ER Diagram & SQL Migration Risk · SchemaDock
 
-[![zhiyuanvision-lang/SchemaDock MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/SchemaDock/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/SchemaDock)
+[![gifts1912/SchemaDock MCP server](https://glama.ai/mcp/servers/gifts1912/SchemaDock/badges/score.svg)](https://glama.ai/mcp/servers/gifts1912/SchemaDock)
 
 > **Local database ER diagram, deterministic migration risk shield (0–100 score), and `node:sqlite` savepoint dry-run sandbox for SQL DDL, Prisma, and Drizzle ORM — 100% locally.**
 
@@ -41,11 +41,11 @@ Install **ER Diagram & SQL Migration Risk · SchemaDock** (`inkmap.schemadock-vs
 
 ### ChatGPT & OpenAI Codex (Universal Agent Plugin & GitHub Marketplace)
 
-- **ChatGPT Web & Desktop (`chatgpt.com/plugins`)**: Download [`schemadock-chatgpt-plugin.zip`](https://github.com/zhiyuanvision-lang/SchemaDock/releases/latest/download/schemadock-chatgpt-plugin.zip) and upload it via **Add → Upload plugin archive**.
+- **ChatGPT Web & Desktop (`chatgpt.com/plugins`)**: Download [`schemadock-chatgpt-plugin.zip`](https://github.com/gifts1912/SchemaDock/releases/latest/download/schemadock-chatgpt-plugin.zip) and upload it via **Add → Upload plugin archive**.
 - **Codex CLI & GitHub Marketplace**:
 
 ```bash
-codex plugin marketplace add zhiyuanvision-lang/SchemaDock
+codex plugin marketplace add gifts1912/SchemaDock
 ```
 
 ## Example
@@ -112,5 +112,15 @@ Optional environment variables:
 
 - Homepage: https://zhiyuanv.com/schemadock.html
 - Pricing & All Products: https://zhiyuanv.com/software.html#schemadock
-- Issues & Support: https://github.com/zhiyuanvision-lang/SchemaDock/issues
+- Issues & Support: https://github.com/gifts1912/SchemaDock/issues
 - Privacy Policy: https://zhiyuanv.com/software.html#schemadock-privacy
+
+---
+
+## More Local-First Tools by Zhiyuan Vision
+
+- **[AI Notes, Memo & Second Brain · NoteRecall](https://www.zhiyuanv.com/en/noterecall.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/NoteRecall)) — Native macOS, Windows & Linux desktop app + local `stdio` MCP server. Keep plain-text Markdown notes in `~/NoteRecall` and your own LLM API keys strictly in `~/.noterecall` (zero cloud upload, GDPR / UK-GDPR / PIPEDA / PDPA friendly), with confirm-before-filing capture, per-item TODO progress, and character-verified date-cited Q&A (`brew install --cask gifts1912/tap/noterecall`).
+- **[Inkmap](https://www.zhiyuanv.com/en/inkmap.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/InkMap)) — Two-way editable Markdown mind map, logic chart & Mermaid visual canvas.
+- **[ClaimDiff](https://www.zhiyuanv.com/en/claimdiff.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/ClaimDiff)) — Feature-grouped AI git diff verification & split-commit studio.
+- **[WarmPass](https://www.zhiyuanv.com/en/warmpass.html?utm_source=github_crosspromo)** ([GitHub](https://github.com/gifts1912/WarmPass)) — Cross-agent (<1,500-token) live coding session handoff across Cursor, Claude Code, Codex & Antigravity.
+

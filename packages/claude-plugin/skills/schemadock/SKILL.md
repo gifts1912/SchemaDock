@@ -31,4 +31,4 @@ Always check DDL/DML migrations against these six high-risk patterns and propose
 
 ## Documentation & Local Studio
 
-Full documentation, interactive ER Diagram Studio, and local savepoint sandbox guides: https://zhiyuanv.com/schemadock.html and https://github.com/zhiyuanvision-lang/SchemaDock.
+Full documentation, interactive ER Diagram Studio, and local savepoint sandbox guides: https://zhiyuanv.com/schemadock.html and https://github.com/gifts1912/SchemaDock.

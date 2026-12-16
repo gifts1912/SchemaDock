@@ -54,7 +54,7 @@
     "schemadock"
   ],
   "skills": "./skills/schemadock",
-  "repository": "https://github.com/zhiyuanvision-lang/SchemaDock",
+  "repository": "https://github.com/gifts1912/SchemaDock",
   "mcpServers": "./mcp.json",
   "logo": "./packages/claude-plugin/.claude-plugin/icon.png"
 }

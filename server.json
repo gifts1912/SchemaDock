@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.zhiyuanvision-lang/schemadock",
+  "name": "io.github.gifts1912/schemadock",
   "title": "ER Diagram & SQL Migration Risk · SchemaDock",
   "description": "ER diagram and SQL migration risk check for SQL, Prisma and Drizzle, with a SQL sandbox dry run.",
   "version": "0.1.4",
   "websiteUrl": "https://zhiyuanv.com/schemadock.html",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/zhiyuanvision-lang/SchemaDock/main/packages/vscode/images/icon.png",
+      "src": "https://raw.githubusercontent.com/gifts1912/SchemaDock/main/packages/vscode/images/icon.png",
       "mimeType": "image/png",
       "sizes": [
         "256x256"
@@ -15,7 +15,7 @@
     }
   ],
   "repository": {
-    "url": "https://github.com/zhiyuanvision-lang/SchemaDock",
+    "url": "https://github.com/gifts1912/SchemaDock",
     "source": "github"
   },
   "packages": [

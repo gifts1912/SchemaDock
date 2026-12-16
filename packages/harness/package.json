@@ -5,7 +5,7 @@
   "homepage": "https://zhiyuanv.com/schemadock.html",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhiyuanvision-lang/SchemaDock.git",
+    "url": "git+https://github.com/gifts1912/SchemaDock.git",
     "directory": "packages/harness"
   },
   "author": "Zhiyuan Vision (北京智元视界科技有限公司)",

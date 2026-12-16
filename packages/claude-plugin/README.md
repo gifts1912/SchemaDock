@@ -4,4 +4,4 @@ Local database ER diagram parser (SQL DDL, Prisma, Drizzle ORM), deterministic m
 
 ## Documentation & Host Integrations
 
-This directory package provides the declarative SchemaDock agent skill. For full documentation, interactive Studio workflows, and IDE integrations, visit https://zhiyuanv.com/schemadock.html and https://github.com/zhiyuanvision-lang/SchemaDock.
+This directory package provides the declarative SchemaDock agent skill. For full documentation, interactive Studio workflows, and IDE integrations, visit https://zhiyuanv.com/schemadock.html and https://github.com/gifts1912/SchemaDock.
