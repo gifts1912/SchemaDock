@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SchemaDock — Database GUI, ER Diagram & SQL Guard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header id="bar">
+    <div class="brand-group">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <strong id="app-name">SchemaDock</strong>
+      <span id="app-version"></span>
+      <span id="dialect-badge" class="pill pill-muted hidden"></span>
+      <span id="score-badge" class="pill pill-safe hidden"></span>
+    </div>
+    <div class="bar-actions">
+      <button id="try-example" type="button" class="btn btn-secondary" data-sd-text="tryExample"></button>
+      <button id="copy-agent-brief" type="button" class="btn btn-secondary" data-sd-text="copyBrief"></button>
+      <div id="account-slot"></div>
+    </div>
+  </header>
+
+  <main id="content" class="studio-layout">
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2 data-sd-text="inputHeading">Schema & SQL Workspace</h2>
+        <div class="btn-row">
+          <button id="btn-inspect" type="button" class="btn btn-primary" data-sd-text="inspectBtn"></button>
+          <button id="btn-audit" type="button" class="btn btn-secondary" data-sd-text="auditBtn"></button>
+          <button id="btn-dryrun" type="button" class="btn btn-primary" data-sd-text="dryrunBtn"></button>
+          <button id="btn-seed" type="button" class="btn btn-secondary" data-sd-text="seedBtn"></button>
+        </div>
+      </div>
+
+      <div class="repo-row">
+        <label for="repo-input" data-sd-text="repoLabel"></label>
+        <input id="repo-input" type="text" placeholder="/path/to/repo" />
+      </div>
+      <p id="form-message" class="form-message" role="alert" hidden></p>
+      <div id="demo-note"></div>
+
+      <div class="editors-grid">
+        <div class="editor-box">
+          <label for="schema-input" data-sd-text="schemaLabel"></label>
+          <textarea id="schema-input" rows="9" spellcheck="false" aria-describedby="schema-hint"></textarea>
+          <p id="schema-hint" class="muted" data-sd-text="schemaHint"></p>
+          <label class="file-pick"><span data-sd-text="importSchema"></span><input id="schema-file" type="file" accept=".sql,.prisma,.ts,.txt"></label>
+        </div>
+        <div class="editor-box">
+          <label for="migration-input" data-sd-text="migrationLabel"></label>
+          <textarea id="migration-input" rows="9" spellcheck="false" aria-describedby="migration-hint"></textarea>
+          <p id="migration-hint" class="muted" data-sd-text="migrationHint"></p>
+          <label class="file-pick"><span data-sd-text="importMigration"></span><input id="migration-file" type="file" accept=".sql,.txt"></label>
+        </div>
+        <div class="editor-box">
+          <label for="dryrun-input" data-sd-text="dryrunLabel"></label>
+          <textarea id="dryrun-input" rows="5" spellcheck="false" aria-describedby="dryrun-hint"></textarea>
+          <p id="dryrun-hint" class="muted" data-sd-text="dryrunHint"></p>
+        </div>
+        <div class="editor-box">
+          <label for="seed-input" data-sd-text="seedInputLabel"></label>
+          <textarea id="seed-input" rows="5" spellcheck="false" aria-describedby="seed-input-hint"></textarea>
+          <p id="seed-input-hint" class="muted" data-sd-text="seedInputHint"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-grid">
+      <article class="panel er-panel">
+        <div class="panel-head">
+          <h2 data-sd-text="erHeading">Interactive ER Diagram</h2>
+          <span id="er-summary" class="muted"></span>
+        </div>
+        <div id="er-canvas" class="er-canvas">
+          <svg id="er-svg" class="er-svg" viewBox="0 0 760 320" role="img" aria-label="Entity Relationship Diagram"></svg>
+        </div>
+      </article>
+
+      <article class="panel shield-panel">
+        <div class="panel-head">
+          <h2 data-sd-text="shieldHeading">Migration Risk Shield</h2>
+          <span id="audit-score-badge" class="pill pill-muted">-</span>
+        </div>
+        <p id="audit-summary" class="muted"></p>
+        <div id="findings-list" class="findings-list"></div>
+      </article>
+
+      <article class="panel sandbox-panel">
+        <div class="panel-head">
+          <h2 data-sd-text="sandboxHeading">SQL Savepoint Dry-Run</h2>
+          <span id="dryrun-status-badge" class="pill pill-muted hidden"></span>
+        </div>
+        <div id="dryrun-result" class="dryrun-result" role="status"></div>
+        <p id="data-note" class="data-note" hidden></p>
+        <h3 data-sd-text="queryHeading"></h3>
+        <div id="query-results" class="query-results"></div>
+        <h3 data-sd-text="explainHeading">EXPLAIN QUERY PLAN</h3>
+        <ul id="explain-list" class="mono-list"></ul>
+        <h3 data-sd-text="diffsHeading">Before / After Row Diffs</h3>
+        <ul id="diffs-list" class="mono-list"></ul>
+      </article>
+
+      <article class="panel seed-panel">
+        <div class="panel-head">
+          <h2 id="seed-heading" data-sd-text="seedHeading">FK-Topological Seed SQL</h2>
+          <span id="seed-order-badge" class="muted"></span>
+        </div>
+        <textarea id="seed-output" rows="8" readonly spellcheck="false" aria-labelledby="seed-heading"></textarea>
+        <div class="btn-row seed-actions">
+          <button id="copy-seed" type="button" class="btn btn-secondary" data-sd-text="copySeed" disabled></button>
+          <button id="download-seed" type="button" class="btn btn-secondary" data-sd-text="downloadSeed" disabled></button>
+        </div>
+        <h3 id="brief-heading" data-sd-text="briefHeading">Agent Brief (&lt;schemadock_brief&gt;)</h3>
+        <textarea id="agent-brief-output" rows="6" readonly spellcheck="false" aria-labelledby="brief-heading"></textarea>
+      </article>
+    </section>
+
+    <div id="promo-slot"></div>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
