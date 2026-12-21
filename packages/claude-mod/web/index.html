@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SchemaDock — Database GUI, ER Diagram & SQL Guard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230f766e'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -17,7 +18,6 @@
     </div>
     <div class="bar-actions">
       <button id="try-example" type="button" class="btn btn-secondary" data-sd-text="tryExample"></button>
-      <button id="copy-agent-brief" type="button" class="btn btn-secondary" data-sd-text="copyBrief"></button>
       <div id="account-slot"></div>
     </div>
   </header>
@@ -25,95 +25,138 @@
   <main id="content" class="studio-layout">
     <section class="panel input-panel">
       <div class="panel-head">
-        <h2 data-sd-text="inputHeading">Schema & SQL Workspace</h2>
-        <div class="btn-row">
-          <button id="btn-inspect" type="button" class="btn btn-primary" data-sd-text="inspectBtn"></button>
-          <button id="btn-audit" type="button" class="btn btn-secondary" data-sd-text="auditBtn"></button>
-          <button id="btn-dryrun" type="button" class="btn btn-primary" data-sd-text="dryrunBtn"></button>
-          <button id="btn-seed" type="button" class="btn btn-secondary" data-sd-text="seedBtn"></button>
-        </div>
+        <h2 data-sd-text="inputHeading"></h2>
+        <p class="muted" data-sd-text="inputLead"></p>
       </div>
 
       <div class="repo-row">
         <label for="repo-input" data-sd-text="repoLabel"></label>
-        <input id="repo-input" type="text" placeholder="/path/to/repo" />
+        <input id="repo-input" type="text" spellcheck="false" autocomplete="off" aria-describedby="repo-hint" />
+        <span id="repo-hint" class="muted" data-sd-text="repoHint"></span>
       </div>
       <p id="form-message" class="form-message" role="alert" hidden></p>
       <div id="demo-note"></div>
 
       <div class="editors-grid">
         <div class="editor-box">
-          <label for="schema-input" data-sd-text="schemaLabel"></label>
+          <div class="editor-head">
+            <label for="schema-input" data-sd-text="schemaLabel"></label>
+            <label class="file-pick"><span class="link" data-sd-text="importSchema"></span><input id="schema-file" type="file" accept=".sql,.prisma,.ts,.txt"></label>
+          </div>
           <textarea id="schema-input" rows="9" spellcheck="false" aria-describedby="schema-hint"></textarea>
           <p id="schema-hint" class="muted" data-sd-text="schemaHint"></p>
-          <label class="file-pick"><span data-sd-text="importSchema"></span><input id="schema-file" type="file" accept=".sql,.prisma,.ts,.txt"></label>
+          <div class="btn-row">
+            <button id="btn-inspect" type="button" class="btn btn-primary" data-sd-text="inspectBtn"></button>
+            <button id="btn-seed" type="button" class="btn btn-secondary" data-sd-text="seedBtn"></button>
+          </div>
         </div>
         <div class="editor-box">
-          <label for="migration-input" data-sd-text="migrationLabel"></label>
+          <div class="editor-head">
+            <label for="migration-input" data-sd-text="migrationLabel"></label>
+            <label class="file-pick"><span class="link" data-sd-text="importMigration"></span><input id="migration-file" type="file" accept=".sql,.txt"></label>
+          </div>
           <textarea id="migration-input" rows="9" spellcheck="false" aria-describedby="migration-hint"></textarea>
           <p id="migration-hint" class="muted" data-sd-text="migrationHint"></p>
-          <label class="file-pick"><span data-sd-text="importMigration"></span><input id="migration-file" type="file" accept=".sql,.txt"></label>
+          <div class="btn-row">
+            <button id="btn-audit" type="button" class="btn btn-primary" data-sd-text="auditBtn"></button>
+            <label class="engine-pick"><span data-sd-text="engineLabel"></span>
+              <select id="engine-select">
+                <option value="auto" data-sd-text="engineAuto"></option>
+                <option value="postgres">PostgreSQL</option>
+                <option value="mysql">MySQL</option>
+                <option value="sqlite">SQLite</option>
+              </select>
+            </label>
+          </div>
         </div>
         <div class="editor-box">
           <label for="dryrun-input" data-sd-text="dryrunLabel"></label>
-          <textarea id="dryrun-input" rows="5" spellcheck="false" aria-describedby="dryrun-hint"></textarea>
+          <textarea id="dryrun-input" rows="6" spellcheck="false" aria-describedby="dryrun-hint"></textarea>
           <p id="dryrun-hint" class="muted" data-sd-text="dryrunHint"></p>
+          <div class="btn-row">
+            <button id="btn-dryrun" type="button" class="btn btn-primary" data-sd-text="dryrunBtn"></button>
+          </div>
         </div>
         <div class="editor-box">
           <label for="seed-input" data-sd-text="seedInputLabel"></label>
-          <textarea id="seed-input" rows="5" spellcheck="false" aria-describedby="seed-input-hint"></textarea>
+          <textarea id="seed-input" rows="6" spellcheck="false" aria-describedby="seed-input-hint"></textarea>
           <p id="seed-input-hint" class="muted" data-sd-text="seedInputHint"></p>
         </div>
       </div>
     </section>
 
-    <section class="studio-grid">
-      <article class="panel er-panel">
-        <div class="panel-head">
-          <h2 data-sd-text="erHeading">Interactive ER Diagram</h2>
-          <span id="er-summary" class="muted"></span>
+    <article class="panel er-panel" id="er-panel">
+      <div class="panel-head">
+        <h2><span data-sd-text="erHeading"></span> <span id="er-summary" class="muted"></span></h2>
+        <div id="er-tools" class="btn-row" hidden>
+          <input id="er-search" type="search" class="er-search" autocomplete="off" />
+          <span class="zoom" role="group">
+            <button id="er-zoom-out" type="button" class="btn btn-secondary btn-icon">−</button>
+            <button id="er-fit" type="button" class="btn btn-secondary" data-sd-text="erFit"></button>
+            <button id="er-zoom-in" type="button" class="btn btn-secondary btn-icon">+</button>
+          </span>
+          <button id="er-mermaid" type="button" class="btn btn-secondary" data-sd-text="erMermaid"></button>
+          <button id="er-svg-save" type="button" class="btn btn-secondary" data-sd-text="erSave"></button>
         </div>
-        <div id="er-canvas" class="er-canvas">
-          <svg id="er-svg" class="er-svg" viewBox="0 0 760 320" role="img" aria-label="Entity Relationship Diagram"></svg>
-        </div>
-      </article>
+      </div>
+      <p id="er-empty" class="empty" data-sd-text="noTables"></p>
+      <p id="er-note" class="muted" role="status"></p>
+      <div id="er-canvas" class="er-canvas" hidden>
+        <svg id="er-svg" class="er-svg" role="group"></svg>
+      </div>
+      <ul id="er-warnings" class="notes" hidden></ul>
+    </article>
 
-      <article class="panel shield-panel">
+    <section class="studio-grid">
+      <article class="panel shield-panel" id="shield-panel">
         <div class="panel-head">
-          <h2 data-sd-text="shieldHeading">Migration Risk Shield</h2>
-          <span id="audit-score-badge" class="pill pill-muted">-</span>
+          <h2 data-sd-text="shieldHeading"></h2>
+          <span id="audit-score-badge" class="pill pill-muted hidden">-</span>
         </div>
-        <p id="audit-summary" class="muted"></p>
+        <p id="audit-summary" class="muted" role="status"></p>
+        <p id="audit-empty" class="empty" data-sd-text="emptyAudit"></p>
         <div id="findings-list" class="findings-list"></div>
       </article>
 
-      <article class="panel sandbox-panel">
+      <article class="panel sandbox-panel" id="sandbox-panel">
         <div class="panel-head">
-          <h2 data-sd-text="sandboxHeading">SQL Savepoint Dry-Run</h2>
+          <h2 data-sd-text="sandboxHeading"></h2>
           <span id="dryrun-status-badge" class="pill pill-muted hidden"></span>
         </div>
         <div id="dryrun-result" class="dryrun-result" role="status"></div>
-        <p id="data-note" class="data-note" hidden></p>
-        <h3 data-sd-text="queryHeading"></h3>
-        <div id="query-results" class="query-results"></div>
-        <h3 data-sd-text="explainHeading">EXPLAIN QUERY PLAN</h3>
-        <ul id="explain-list" class="mono-list"></ul>
-        <h3 data-sd-text="diffsHeading">Before / After Row Diffs</h3>
-        <ul id="diffs-list" class="mono-list"></ul>
+        <p id="dryrun-empty" class="empty" data-sd-text="emptyDryrun"></p>
+        <div id="dryrun-body" hidden>
+          <p id="data-note" class="data-note" hidden></p>
+          <ul id="dryrun-notes" class="notes" hidden></ul>
+          <h3 data-sd-text="diffsHeading"></h3>
+          <ul id="diffs-list" class="plain-list"></ul>
+          <h3 data-sd-text="queryHeading"></h3>
+          <div id="query-results" class="query-results"></div>
+          <h3 data-sd-text="explainHeading"></h3>
+          <ul id="explain-list" class="plain-list"></ul>
+        </div>
       </article>
 
-      <article class="panel seed-panel">
+      <article class="panel seed-panel" id="seed-panel">
         <div class="panel-head">
-          <h2 id="seed-heading" data-sd-text="seedHeading">FK-Topological Seed SQL</h2>
-          <span id="seed-order-badge" class="muted"></span>
+          <h2 id="seed-heading" data-sd-text="seedHeading"></h2>
         </div>
-        <textarea id="seed-output" rows="8" readonly spellcheck="false" aria-labelledby="seed-heading"></textarea>
-        <div class="btn-row seed-actions">
+        <p id="seed-order-badge" class="muted"></p>
+        <p id="seed-empty" class="empty" data-sd-text="emptySeed"></p>
+        <textarea id="seed-output" rows="9" readonly hidden spellcheck="false" aria-labelledby="seed-heading"></textarea>
+        <div id="seed-actions" class="btn-row seed-actions" hidden>
           <button id="copy-seed" type="button" class="btn btn-secondary" data-sd-text="copySeed" disabled></button>
           <button id="download-seed" type="button" class="btn btn-secondary" data-sd-text="downloadSeed" disabled></button>
         </div>
-        <h3 id="brief-heading" data-sd-text="briefHeading">Agent Brief (&lt;schemadock_brief&gt;)</h3>
-        <textarea id="agent-brief-output" rows="6" readonly spellcheck="false" aria-labelledby="brief-heading"></textarea>
+      </article>
+
+      <article class="panel brief-panel">
+        <div class="panel-head">
+          <h2 id="brief-heading" data-sd-text="briefHeading"></h2>
+          <button id="copy-agent-brief" type="button" class="btn btn-secondary" data-sd-text="copyBrief"></button>
+        </div>
+        <p class="muted" data-sd-text="briefHint"></p>
+        <textarea id="agent-brief-output" rows="9" readonly spellcheck="false" aria-labelledby="brief-heading"></textarea>
       </article>
     </section>
 

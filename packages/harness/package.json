@@ -1,6 +1,6 @@
 {
   "name": "dsh-schemadock",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "ER diagram & SQL migration risk: draw a database ER diagram from SQL, Prisma or Drizzle schemas, score migrations 0-100 for dropped columns, table locks and missing FK indexes, dry-run SQL in a SQL sandbox, make seed data. 100% local.",
   "homepage": "https://zhiyuanv.com/schemadock.html",
   "repository": {
@@ -77,7 +77,8 @@
     "cordis.patch.yml",
     "README.md",
     "README.zh.md",
-    "LICENSE.md"
+    "LICENSE.md",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "dsh": {
     "bundle": {

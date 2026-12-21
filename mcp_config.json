@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "schemadock-mcp@0.1.10",
+        "schemadock-mcp@0.1.11",
         "mcp"
       ]
     }

@@ -8,17 +8,17 @@
   "descriptionZh": "数据库ER图与SQL迁移风险检查：本机把 SQL、Prisma、Drizzle 表结构画成ER图，按 0-100 分查出删列、锁表、外键缺索引等数据库迁移风险，在SQL沙箱里试跑看影响行数，并生成测试数据，数据不出本机。",
   "githubDescription": "ER diagram & SQL migration risk plugin for DeepSeek Harness, VS Code, Cursor & Claude Code. DeepSeek Harness 数据库ER图与SQL迁移风险检查插件：draw ER diagrams from SQL, Prisma or Drizzle, score migrations, dry-run SQL in a SQLite sandbox, make seed data. Runs locally.",
   "capabilities": [
-    "Parse SQL DDL, Prisma, and Drizzle schemas locally into an interactive ER diagram canvas with foreign-key lineage",
-    "Score schema migrations from 0 to 100 to catch table locks, destructive drops, unindexed foreign keys, and precision loss",
-    "Dry-run agent write SQL inside an isolated SQLite SAVEPOINT sandbox that is rolled back, with before/after row diffs",
-    "Run EXPLAIN QUERY PLAN scan diagnostics and generate deterministic local seed data fixtures",
+    "Read SQL dumps, migration folders, Prisma and Drizzle schemas into an ER diagram with foreign-key highlighting, search, Mermaid copy and SVG export",
+    "Score migrations from 0 to 100 with PostgreSQL, MySQL and SQLite rules: table locks, dropped or renamed columns, unindexed foreign keys and precision loss, each with safer SQL",
+    "Dry-run SQL in an in-memory SQLite sandbox that is always rolled back, with changed rows and foreign-key cascades",
+    "Show full table scans from EXPLAIN QUERY PLAN and generate repeatable test data that respects enums, CHECK and unique constraints",
     "Process all schemas and SQL queries 100% on your computer with zero cloud uploads"
   ],
   "capabilitiesZh": [
-    "一键解析 SQL DDL、Prisma 与 Drizzle Schema，在本机生成带外键血缘高亮的可交互 ER 画布",
-    "按 0–100 分评估数据库迁移风险，提前查出全表锁、高危删列、缺失外键索引与精度截断",
-    "智能体写库前先在 SQLite SAVEPOINT 事务沙箱试跑并回滚，直观审阅受影响行数与行级前后 Diff",
-    "自动执行 EXPLAIN QUERY PLAN 全表扫描诊断，并按表结构生成确定性本地测试种子数据",
+    "把 SQL 导出文件、迁移目录、Prisma、Drizzle 表结构画成 ER 图：点表高亮外键关系，可搜索，可复制成 Mermaid 或存成 SVG",
+    "按 PostgreSQL、MySQL、SQLite 各自的规则给迁移打 0–100 分，查出锁表、删列改名、外键缺索引和精度丢失，并给出更安全的 SQL",
+    "智能体写库前先在内存 SQLite 沙箱里试跑再回滚，看清改动了哪些行、外键级联影响了哪些行",
+    "提示会扫描整张表的查询，并按表结构生成满足枚举、CHECK 和唯一约束的测试数据",
     "表结构与 SQL 语句 100% 在本机解析与执行，数据绝不出本机"
   ],
   "keywords": [
@@ -98,5 +98,9 @@
   },
   "homepage": "https://zhiyuanv.com/schemadock.html",
   "repository": "https://github.com/gifts1912/SchemaDock",
+  "packageNames": {
+    "harness": "dsh-schemadock",
+    "mcp": "schemadock-mcp"
+  },
   "category": "development"
 }

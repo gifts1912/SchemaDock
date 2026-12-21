@@ -2,24 +2,32 @@
 
 ## Unreleased
 
+## 0.1.11 (2026-12-21)
+
+- On a slow or dead network the page no longer waits for the account answer: its buttons work at once, instead of after up to 8 seconds.
+- ER diagram: `pg_dump` files keep their primary and foreign keys, a migrations folder is replayed in order so dropped and renamed columns are right, and Drizzle tables spread over several files and Prisma many-to-many relations are drawn. Every column is shown. Click a table to highlight its foreign keys, search tables and columns, zoom, copy as Mermaid or save as SVG.
+- Migration check: 14 kinds of risk instead of 7 (new: renames, table rewrites, constraints that lock the table, `CONCURRENTLY` inside a transaction, dropped schemas). The rules differ for PostgreSQL, MySQL and SQLite, and you can choose the database. PostgreSQL syntax is checked with PostgreSQL's own parser, so valid statements are no longer called broken. Each finding shows its line, and in Chinese when the panel is Chinese.
+- Dry-run: PostgreSQL and MySQL schemas that used to fail now run. Rows changed by foreign-key cascades are listed, errors say which statement failed and why, and anything translated for SQLite is noted.
+- Fixed: the SQL sandbox refused to run when DeepSeek Harness itself ran on Node 22. It now works there, with a stricter filter that blocks any SQL that could reach files on disk.
+- Test data respects enums, `CHECK` ranges, lengths, unique columns and composite keys, and is quoted for your database.
+- Panel: each button sits next to the box it uses, results scroll into view, buttons show when they are working, and drawing, checking and dry-running the same project count as one free use.
+- Command line: `--repo`, `--dialect`, `--locale` for `audit` and `dryrun`; `inspect --format mermaid`.
+
 ## 0.1.10 (2026-12-21)
 
 - Recommendations: the panel offers other Yunfan tools at the same three moments as every Yunfan plugin: right after a task finishes, after a result has been on screen for a few seconds, and in the account panel's "More tools" list. One card at a time, dismissable with one click, never while you are typing or while a problem needs your attention.
 - The card's slot now docks to the bottom of the window so a counted recommendation was really on screen.
-
 
 ## 0.1.9 (2026-12-21)
 
 - VS Code: the card payment page opens beside the panel instead of over it, so paying no longer hides the panel (with two or more editor groups open it takes a tab as before).
 - Narrow panels: the refund confirmation and error messages are no longer cut off.
 
-
 ## 0.1.8 (2026-12-20)
 
 - Buying by card (outside mainland China): the card form starts loading as soon as the Pro window or the account panel appears, comes back into the panel by itself when it was slow to load, and is drawn dark in a dark panel.
 - VS Code: the card payment page opens in the editor's own browser tab (VS Code 1.109 or later) instead of sending you to the system browser.
 - An account that already has Pro is no longer handed an unpaid order.
-
 
 ## 0.1.7 (2026-12-17)
 

@@ -2,7 +2,7 @@
 
 [![gifts1912/SchemaDock MCP server](https://glama.ai/mcp/servers/gifts1912/SchemaDock/badges/score.svg)](https://glama.ai/mcp/servers/gifts1912/SchemaDock)
 
-> **Local database ER diagram, deterministic migration risk shield (0–100 score), and `node:sqlite` savepoint dry-run sandbox for SQL DDL, Prisma, and Drizzle ORM — 100% locally.**
+> **Database ER diagram, SQL migration risk check (0–100 score) and a SQL sandbox that always rolls back, for SQL, Prisma and Drizzle. Everything runs on your computer.**
 
 ![SchemaDock Demo](assets/demo-schemadock-en.gif)
 
@@ -12,10 +12,10 @@ When AI coding agents modify database schemas or write migrations, three failure
 
 SchemaDock runs 100% locally on Node.js >= 24 with zero cloud dependencies or native C++ addons:
 
-- **Interactive ER Diagram (`schemadock_inspect`)**: Parses SQLite/PostgreSQL/MySQL DDL (`.sql`), Prisma (`schema.prisma`), and Drizzle ORM (`.ts`) into a unified `SchemaGraph` with PK/FK constraints, indexes, and SVG relation edges.
-- **Migration Risk Shield (`schemadock_audit_migration`)**: Scores migrations `0..100` across `DROP_TABLE`, `DROP_COLUMN`, `TYPE_NARROWING`, `NOT_NULL_WITHOUT_DEFAULT`, `UNINDEXED_FOREIGN_KEY`, and `UNBOUNDED_UPDATE_DELETE`, generating actionable expand-and-contract SQL.
-- **Transactional Savepoint Sandbox (`schemadock_dryrun_sql`)**: Uses Node built-in `node:sqlite` (`DatabaseSync`) inside `SAVEPOINT schemadock_dryrun ... ROLLBACK TO schemadock_dryrun`, returning `affectedRows`, before/after row diffs, query results, and `EXPLAIN QUERY PLAN` full-scan warnings.
-- **FK-Topological Seed Generator (`schemadock_generate_seed`)**: Produces deterministic parent-first `INSERT` SQL and JSON rows (`en` / `zh`).
+- **Interactive ER Diagram (`schemadock_inspect`)**: Parses SQLite/PostgreSQL/MySQL DDL (`.sql`), Prisma (`schema.prisma`), and Drizzle ORM (`.ts`) into tables, keys, indexes and relations. Reads `pg_dump` files and replays whole migration folders. Highlight a table's foreign keys, search, copy as Mermaid, save as SVG.
+- **Migration Risk Shield (`schemadock_audit_migration`)**: Scores migrations `0..100` with 14 checks that know the difference between PostgreSQL, MySQL and SQLite: dropped or renamed tables and columns, narrowed types, `NOT NULL` without a default, table rewrites, constraints and indexes that lock the table, foreign keys without an index, `UPDATE`/`DELETE` without `WHERE`, and SQL that will not run. PostgreSQL syntax is checked with PostgreSQL's own parser. Every finding comes with safer SQL.
+- **Transactional Savepoint Sandbox (`schemadock_dryrun_sql`)**: Uses Node built-in `node:sqlite` (`DatabaseSync`) inside `SAVEPOINT schemadock_dryrun ... ROLLBACK TO schemadock_dryrun`, returning `affectedRows`, rows changed by cascades, before/after row diffs, query results, and `EXPLAIN QUERY PLAN` full-scan warnings.
+- **FK-Topological Seed Generator (`schemadock_generate_seed`)**: Produces repeatable parent-first `INSERT` SQL and JSON rows (`en` / `zh`) that respect enums, `CHECK`, lengths and unique columns.
 - **Local Visual Studio (`schemadock_open`)**: Opens a `127.0.0.1` Studio with an SVG ER canvas, Migration Risk Shield cards, Sandbox runner, 1-click zero-setup demo (`?demo=1`), and `<schemadock_brief>` copy for coding agents.
 
 ## Install
@@ -54,7 +54,8 @@ Inspect a project schema, audit a risky migration, dry-run candidate SQL inside 
 
 ```bash
 npx -y schemadock-mcp@latest inspect --repo .
-npx -y schemadock-mcp@latest audit --migration migrations/002_drop.sql --schema schema.sql
+npx -y schemadock-mcp@latest inspect --repo . --format mermaid
+npx -y schemadock-mcp@latest audit --migration migrations/002_drop.sql --repo . --dialect postgres
 npx -y schemadock-mcp@latest dryrun --schema schema.sql --sql "UPDATE orders SET status = 'paid' WHERE id = 1;"
 npx -y schemadock-mcp@latest seed --repo . --rows 5 --locale zh
 npx -y schemadock-mcp@latest serve --open
