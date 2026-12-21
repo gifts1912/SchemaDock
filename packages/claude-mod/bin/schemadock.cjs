@@ -12320,7 +12320,7 @@ var import_node_path16 = require("node:path");
 // package.json
 var package_default = {
   name: "schemadock",
-  version: "0.1.8",
+  version: "0.1.9",
   private: true,
   type: "module",
   description: "Local Database GUI, ER Diagram, Migration Risk Shield & SQLite Savepoint Dry-Run Sandbox for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
