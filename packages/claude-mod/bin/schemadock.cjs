@@ -12244,7 +12244,7 @@ function useScopeOf(owner, builtIn) {
 }
 
 // src/account.ts
-var PROMO_PLACEMENTS = ["migration_verified"];
+var PROMO_PLACEMENTS = ["migration_verified", "view_opened"];
 function createAccount(product) {
   const sold = product.sold;
   if (!sold) return void 0;
@@ -12320,7 +12320,7 @@ var import_node_path16 = require("node:path");
 // package.json
 var package_default = {
   name: "schemadock",
-  version: "0.1.9",
+  version: "0.1.10",
   private: true,
   type: "module",
   description: "Local Database GUI, ER Diagram, Migration Risk Shield & SQLite Savepoint Dry-Run Sandbox for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
