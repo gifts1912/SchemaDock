@@ -21359,8 +21359,11 @@ function editionHeaders(kit, loc) {
   const language = loc === "en" ? kit.config.language?.() : void 0;
   return { [kit.config.localeHeader]: loc, ...language && /^[A-Za-z-]{2,10}$/.test(language) && { "x-yunfan-language": language }, ...internalComputer() && { "x-yunfan-internal": "1" } };
 }
-async function createCheckoutFlow(kit, origin, existingToken, existingCookie, localeHint) {
-  const loc = clientLocale(kit, localeHint);
+function resolveEditionLocale(kit, localeHint, paymentLocale) {
+  return paymentLocale === "zh" || paymentLocale === "en" ? paymentLocale : clientLocale(kit, localeHint);
+}
+async function createCheckoutFlow(kit, origin, existingToken, existingCookie, localeHint, paymentLocale) {
+  const loc = resolveEditionLocale(kit, localeHint, paymentLocale);
   const response = await fetch(origin + api("/billing/v1/connections"), {
     method: "POST",
     headers: {
@@ -21397,8 +21400,8 @@ function accountLinkRequest(kit, origin, path, body, loc, existingToken) {
     signal: AbortSignal.timeout(8e3)
   });
 }
-function checkoutPost(kit, checkoutUrl, action2, origin, body, token, cookie, localeHint) {
-  const loc = clientLocale(kit, localeHint);
+function checkoutPost(kit, checkoutUrl, action2, origin, body, token, cookie, localeHint, paymentLocale) {
+  const loc = resolveEditionLocale(kit, localeHint, paymentLocale);
   const link2 = new URL(checkoutUrl);
   const local = isLoopbackOrigin(origin);
   return fetch((local ? origin + link2.pathname : checkoutUrl) + "/" + action2, {
@@ -22949,21 +22952,24 @@ async function sendPhoneCode(ctx, phone, localeHint) {
     const origin = billingOrigin(ctx.kit, ctx.getOrigin());
     if (!ctx.loginOnly && !postPayBind) {
       try {
-        const newFlow = () => ctx.flowCreation ??= createCheckoutFlow(ctx.kit, origin, void 0, void 0, locale).then((flow3) => ({ ...flow3, at: Date.now() })).finally(() => {
+        let flow2 = ctx.pendingCheckout;
+        const freshPending = Boolean(flow2 && flow2.origin === origin && Date.now() - (flow2.at ?? 0) < 10 * 6e4);
+        const flowLocale = freshPending && (flow2.locale === "zh" || flow2.locale === "en") ? flow2.locale : locale;
+        const newFlow = () => ctx.flowCreation ??= createCheckoutFlow(ctx.kit, origin, void 0, void 0, flowLocale, flowLocale !== locale ? flowLocale : void 0).then((next) => ({ ...next, at: Date.now() })).finally(() => {
           ctx.flowCreation = void 0;
         });
-        let flow2 = ctx.pendingCheckout;
-        if (!flow2 || flow2.origin !== origin || flow2.locale !== locale) {
+        if (!flow2 || flow2.origin !== origin || !freshPending && flow2.locale !== locale) {
           flow2 = await newFlow();
           ctx.pendingCheckout = flow2;
         }
         const sendAction = isEmail ? "email/send" : "sms";
-        const sendBody = isEmail ? { email: phone, locale } : { phone };
-        let smsRes = await checkoutPost(ctx.kit, flow2.url, sendAction, origin, sendBody, flow2.token, flow2.cookie, locale);
+        const sendBody = isEmail ? { email: phone, locale: flowLocale } : { phone };
+        const explicitFlowLoc = flowLocale !== locale ? flowLocale : void 0;
+        let smsRes = await checkoutPost(ctx.kit, flow2.url, sendAction, origin, sendBody, flow2.token, flow2.cookie, flowLocale, explicitFlowLoc);
         if (smsRes.status === 401 || smsRes.status === 403 || smsRes.status === 404 || smsRes.status === 410) {
           flow2 = await newFlow();
           ctx.pendingCheckout = flow2;
-          smsRes = await checkoutPost(ctx.kit, flow2.url, sendAction, origin, sendBody, flow2.token, flow2.cookie, locale);
+          smsRes = await checkoutPost(ctx.kit, flow2.url, sendAction, origin, sendBody, flow2.token, flow2.cookie, flowLocale, explicitFlowLoc);
         }
         flow2.cookie = mergeCookies(flow2.cookie, smsRes);
         if (smsRes.status !== 204)
@@ -23015,9 +23021,11 @@ async function signInByPhone(ctx, phone, code2, localeHint, wechatTransactionId)
     let cookie;
     const flow2 = ctx.pendingCheckout;
     if (!ctx.loginOnly && !postPayBind && flow2 && flow2.origin === origin) {
+      const flowLocale = flow2.locale === "zh" || flow2.locale === "en" ? flow2.locale : locale;
+      const explicitFlowLoc = flowLocale !== locale ? flowLocale : void 0;
       const verifyAction = isEmail ? "email/verify" : "login";
       const verifyBody = isEmail ? { email: phone, code: code2, ...cleanWxTx && { wechatTransactionId: cleanWxTx } } : { phone, code: code2, ...cleanWxTx && { wechatTransactionId: cleanWxTx } };
-      const loginRes = await checkoutPost(ctx.kit, flow2.url, verifyAction, origin, verifyBody, flow2.token, flow2.cookie, locale);
+      const loginRes = await checkoutPost(ctx.kit, flow2.url, verifyAction, origin, verifyBody, flow2.token, flow2.cookie, flowLocale, explicitFlowLoc);
       if (!loginRes.ok) {
         if (loginRes.status === 401 || loginRes.status === 403 || loginRes.status === 404 && !hasWxTx || loginRes.status === 410) {
           if (ctx.pendingCheckout === flow2)
@@ -23030,19 +23038,19 @@ async function signInByPhone(ctx, phone, code2, localeHint, wechatTransactionId)
       checkoutUrl = flow2.url;
       if (ctx.pendingCheckout === flow2)
         ctx.pendingCheckout = void 0;
-      const orderRes = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, {}, token, cookie, locale).catch(() => null);
+      const orderRes = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, {}, token, cookie, flowLocale, explicitFlowLoc).catch(() => null);
       if (orderRes?.ok) {
         cookie = mergeCookies(cookie, orderRes);
         const orderData = await orderRes.json().catch(() => null);
         if (orderData && typeof orderData === "object") {
           if (orderData.active === true) {
-            ctx.cachedOrder = { at: Date.now(), origin, locale, result: { status: "active", state: ctx.current } };
+            ctx.cachedOrder = { at: Date.now(), origin, locale: flowLocale, result: { status: "active", state: ctx.current } };
           } else if (typeof orderData.qr === "string" && orderData.qr) {
             const qr = orderData.qr.startsWith("data:image/") ? orderData.qr : "data:image/png;base64," + orderData.qr;
             ctx.cachedOrder = {
               at: Date.now(),
               origin,
-              locale,
+              locale: flowLocale,
               result: {
                 status: "qr",
                 qr,
@@ -23051,7 +23059,7 @@ async function signInByPhone(ctx, phone, code2, localeHint, wechatTransactionId)
               }
             };
           } else if (typeof orderData.checkoutUrl === "string" && /^https:\/\//.test(orderData.checkoutUrl)) {
-            ctx.cachedOrder = { at: Date.now(), origin, locale, result: { status: "redirect", url: orderData.checkoutUrl } };
+            ctx.cachedOrder = { at: Date.now(), origin, locale: flowLocale, result: { status: "redirect", url: orderData.checkoutUrl } };
           }
         }
       }
@@ -23379,7 +23387,8 @@ async function orderPro(ctx, localeHint, options) {
   await hydrateSession(ctx);
   expectPurchase(ctx);
   const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  const loc = clientLocale(ctx.kit, localeHint);
+  const paymentLocale = options?.paymentLocale === "zh" || options?.paymentLocale === "en" ? options.paymentLocale : void 0;
+  const loc = paymentLocale ?? clientLocale(ctx.kit, localeHint);
   if (ctx.cachedOrder && ctx.cachedOrder.origin === origin && ctx.cachedOrder.locale === loc && Date.now() - ctx.cachedOrder.at < 8e3) {
     const hit = ctx.cachedOrder.result;
     ctx.cachedOrder = void 0;
@@ -23410,7 +23419,7 @@ async function orderPro(ctx, localeHint, options) {
     }
   }
   const requestOrder = async (checkoutUrl, token, cookie, persist) => {
-    const res = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, options?.prepared ? { prepared: true } : {}, token, cookie, localeHint);
+    const res = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, options?.prepared ? { prepared: true } : {}, token, cookie, localeHint, paymentLocale);
     if (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 410)
       return null;
     if (!res.ok)
@@ -23460,7 +23469,7 @@ async function orderPro(ctx, localeHint, options) {
   if (record2?.origin === origin && typeof record2.checkoutUrl === "string" && typeof record2.token === "string") {
     const existing = await requestOrder(record2.checkoutUrl, record2.token, existingCookie, false);
     if (existing) {
-      const mismatchedMethod = Boolean(localeHint) && (loc === "zh" ? existing.status === "redirect" : existing.status === "qr");
+      const mismatchedMethod = Boolean(paymentLocale) && (loc === "zh" ? existing.status === "redirect" : existing.status === "qr");
       if (!mismatchedMethod)
         return existing;
     }
@@ -23470,7 +23479,7 @@ async function orderPro(ctx, localeHint, options) {
   if (waiting && waiting.origin === origin && waiting.locale === loc && waiting.forToken === existingToken && Date.now() - (waiting.at ?? 0) < NEEDS_PHONE_REUSE_MS) {
     return { status: "needsPhone" };
   }
-  const flow2 = await createCheckoutFlow(ctx.kit, origin, existingToken, existingCookie, localeHint);
+  const flow2 = await createCheckoutFlow(ctx.kit, origin, existingToken, existingCookie, localeHint, paymentLocale);
   const ordered = await requestOrder(flow2.url, flow2.token, flow2.cookie, true);
   if (ordered)
     return ordered;
@@ -24006,7 +24015,9 @@ data: ${JSON.stringify(shown)}
         const license = service(binding);
         if (typeof license.orderPro !== "function")
           throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
-        const order = body.prepared === true ? license.orderPro(locale[0], { prepared: true }) : license.orderPro(...locale);
+        const paymentLocale = body.paymentLocale === "zh" || body.paymentLocale === "en" ? body.paymentLocale : void 0;
+        const orderOpts = body.prepared === true || paymentLocale ? { ...body.prepared === true && { prepared: true }, ...paymentLocale && { paymentLocale } } : void 0;
+        const order = orderOpts ? license.orderPro(locale[0], orderOpts) : license.orderPro(...locale);
         return { result: await orderAnswer(await order, binding, request) };
       }
       case "phone-send": {
@@ -24351,7 +24362,7 @@ var import_node_path17 = require("node:path");
 // package.json
 var package_default = {
   name: "schemadock",
-  version: "0.1.12",
+  version: "0.1.13",
   private: true,
   type: "module",
   description: "Local Database GUI, ER Diagram, Migration Risk Shield & SQLite Savepoint Dry-Run Sandbox for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
