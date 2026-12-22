@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.12 (2026-12-22)
+
+- What is free changed: inspecting schemas, ER diagrams and migration audits are free without a limit. SQL dry-runs and seed data are free for 3 different pieces in total, however often you edit and repeat them; more need Pro.
+- The upgrade window says what is free and what the step needs.
+- The payment window can switch between WeChat Pay and a bank card.
+
 ## 0.1.11 (2026-12-21)
 
 - On a slow or dead network the page no longer waits for the account answer: its buttons work at once, instead of after up to 8 seconds.

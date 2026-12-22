@@ -1071,10 +1071,10 @@ var require_util = __commonJS({
     var codegen_1 = require_codegen();
     var code_1 = require_code();
     function toHash(arr) {
-      const hash2 = {};
+      const hash3 = {};
       for (const item of arr)
-        hash2[item] = true;
-      return hash2;
+        hash3[item] = true;
+      return hash3;
     }
     exports2.toHash = toHash;
     function alwaysValidSchema(it, schema) {
@@ -17837,21 +17837,21 @@ var require_libpg_query = __commonJS({
             node2 = node2.parent;
           }
         }, hashName(parentid, name) {
-          var hash2 = 0;
+          var hash3 = 0;
           for (var i = 0; i < name.length; i++) {
-            hash2 = (hash2 << 5) - hash2 + name.charCodeAt(i) | 0;
+            hash3 = (hash3 << 5) - hash3 + name.charCodeAt(i) | 0;
           }
-          return (parentid + hash2 >>> 0) % FS.nameTable.length;
+          return (parentid + hash3 >>> 0) % FS.nameTable.length;
         }, hashAddNode(node2) {
-          var hash2 = FS.hashName(node2.parent.id, node2.name);
-          node2.name_next = FS.nameTable[hash2];
-          FS.nameTable[hash2] = node2;
+          var hash3 = FS.hashName(node2.parent.id, node2.name);
+          node2.name_next = FS.nameTable[hash3];
+          FS.nameTable[hash3] = node2;
         }, hashRemoveNode(node2) {
-          var hash2 = FS.hashName(node2.parent.id, node2.name);
-          if (FS.nameTable[hash2] === node2) {
-            FS.nameTable[hash2] = node2.name_next;
+          var hash3 = FS.hashName(node2.parent.id, node2.name);
+          if (FS.nameTable[hash3] === node2) {
+            FS.nameTable[hash3] = node2.name_next;
           } else {
-            var current = FS.nameTable[hash2];
+            var current = FS.nameTable[hash3];
             while (current) {
               if (current.name_next === node2) {
                 current.name_next = node2.name_next;
@@ -17865,8 +17865,8 @@ var require_libpg_query = __commonJS({
           if (errCode) {
             throw new FS.ErrnoError(errCode);
           }
-          var hash2 = FS.hashName(parent.id, name);
-          for (var node2 = FS.nameTable[hash2]; node2; node2 = node2.name_next) {
+          var hash3 = FS.hashName(parent.id, name);
+          for (var node2 = FS.nameTable[hash3]; node2; node2 = node2.name_next) {
             var nodeName = node2.name;
             if (node2.parent.id === parent.id && nodeName === name) {
               return node2;
@@ -18103,7 +18103,7 @@ var require_libpg_query = __commonJS({
           var node2 = lookup.node;
           var mount = node2.mounted;
           var mounts = FS.getMounts(mount);
-          for (var [hash2, current] of Object.entries(FS.nameTable)) {
+          for (var [hash3, current] of Object.entries(FS.nameTable)) {
             while (current) {
               var next = current.name_next;
               if (mounts.includes(current.mount)) {
@@ -19121,7 +19121,7 @@ var require_libpg_query = __commonJS({
         Module["UTF8ToString"] = UTF8ToString;
         Module["stringToUTF8"] = stringToUTF8;
         Module["lengthBytesUTF8"] = lengthBytesUTF8;
-        var _wasm_parse_query, _malloc, _free, _wasm_parse_query_raw, _wasm_free_parse_result, _wasm_parse_plpgsql, _wasm_parse_query_detailed, _wasm_free_detailed_result, _wasm_fingerprint, _wasm_normalize_query, _wasm_scan, _wasm_free_string, __emscripten_timeout, _setThrew, __emscripten_stack_restore, _emscripten_stack_get_current, memory, __indirect_function_table, wasmMemory, wasmTable;
+        var _wasm_parse_query, _malloc, _free, _wasm_parse_query_raw, _wasm_free_parse_result, _wasm_parse_plpgsql, _wasm_parse_query_detailed, _wasm_free_detailed_result, _wasm_fingerprint, _wasm_normalize_query, _wasm_scan, _wasm_free_string, __emscripten_timeout, _setThrew, __emscripten_stack_restore, _emscripten_stack_get_current, memory2, __indirect_function_table, wasmMemory, wasmTable;
         function assignWasmExports(wasmExports2) {
           _wasm_parse_query = Module["_wasm_parse_query"] = wasmExports2["B"];
           _malloc = Module["_malloc"] = wasmExports2["C"];
@@ -19139,7 +19139,7 @@ var require_libpg_query = __commonJS({
           _setThrew = wasmExports2["P"];
           __emscripten_stack_restore = wasmExports2["Q"];
           _emscripten_stack_get_current = wasmExports2["R"];
-          memory = wasmMemory = wasmExports2["z"];
+          memory2 = wasmMemory = wasmExports2["z"];
           __indirect_function_table = wasmTable = wasmExports2["D"];
         }
         var wasmImports = { k: ___assert_fail, u: __abort_js, t: __emscripten_runtime_keepalive_clear, m: __emscripten_throw_longjmp, l: __setitimer_js, n: _emscripten_resize_heap, j: _exit, r: _fd_close, o: _fd_read, p: _fd_seek, q: _fd_write, e: invoke_i, a: invoke_ii, b: invoke_iii, g: invoke_iiii, i: invoke_iiiii, y: invoke_iiiiii, f: invoke_v, c: invoke_vi, x: invoke_vii, d: invoke_viii, h: invoke_viiii, v: invoke_viiiii, w: invoke_viiiiiiiiiiiii, s: _proc_exit };
@@ -19312,8 +19312,8 @@ __export(cli_exports, {
 });
 module.exports = __toCommonJS(cli_exports);
 var import_node_child_process3 = require("node:child_process");
-var import_node_fs18 = require("node:fs");
-var import_node_path21 = require("node:path");
+var import_node_fs20 = require("node:fs");
+var import_node_path23 = require("node:path");
 var import_node_util2 = require("node:util");
 
 // ../../packages/kit-hosts/dist/types.js
@@ -20167,8 +20167,8 @@ var workbuddy = {
       return [...check2.problems, `${pageManifest.file} "pages" is not a list`];
     const listed = /* @__PURE__ */ new Set([pageManifest.file]);
     for (const page of data.pages) {
-      const files = [page.entry, ...Array.isArray(page.assets) ? page.assets : []];
-      for (const file2 of files) {
+      const files2 = [page.entry, ...Array.isArray(page.assets) ? page.assets : []];
+      for (const file2 of files2) {
         if (typeof file2 !== "string")
           check2.problems.push(`${pageManifest.file} page "${String(page.id)}" lists something that is not a path`);
         else if (check2.need(file2, `listed for page "${String(page.id)}"`))
@@ -20239,11 +20239,11 @@ function findServer(text3, table, name, file2) {
   let offset = 0;
   let found;
   for (const line of text3.split("\n")) {
-    const clean3 = line.endsWith("\r") ? line.slice(0, -1) : line;
+    const clean2 = line.endsWith("\r") ? line.slice(0, -1) : line;
     const next = offset + line.length + 1;
-    if (own2.test(clean3))
+    if (own2.test(clean2))
       found = { from: found?.from ?? offset, to: next };
-    else if (found && header.test(clean3))
+    else if (found && header.test(clean2))
       break;
     else if (found)
       found.to = next;
@@ -20277,13 +20277,13 @@ function definedInline(text3, table, name) {
   const target = [...keyParts(table) ?? [table], name];
   let section = [];
   for (const line of text3.split("\n")) {
-    const clean3 = line.trim();
-    const header = /^\[\[?\s*(.*?)\s*\]\]?\s*(?:#.*)?$/.exec(clean3);
+    const clean2 = line.trim();
+    const header = /^\[\[?\s*(.*?)\s*\]\]?\s*(?:#.*)?$/.exec(clean2);
     if (header) {
       section = keyParts(header[1]) ?? [];
       continue;
     }
-    const assignment = /^((?:[A-Za-z0-9_.\s-]|"(?:[^"\\]|\\.)*"|'[^']*')+?)\s*=/.exec(clean3);
+    const assignment = /^((?:[A-Za-z0-9_.\s-]|"(?:[^"\\]|\\.)*"|'[^']*')+?)\s*=/.exec(clean2);
     if (!assignment)
       continue;
     const key = keyParts(assignment[1]);
@@ -20292,7 +20292,7 @@ function definedInline(text3, table, name) {
     const full = [...section, ...key];
     const ownTable = target.every((part, i) => section[i] === part);
     if (!ownTable && full.length >= target.length && target.every((part, i) => full[i] === part))
-      return clean3;
+      return clean2;
   }
   return void 0;
 }
@@ -21220,13 +21220,21 @@ function useKey(...parts) {
 }
 function sanitize(raw, now) {
   const value = raw && typeof raw === "object" ? raw : {};
-  const used = typeof value.used === "number" && Number.isSafeInteger(value.used) && value.used > 0 ? value.used : 0;
+  const used2 = typeof value.used === "number" && Number.isSafeInteger(value.used) && value.used > 0 ? value.used : 0;
   const active = (Array.isArray(value.active) ? value.active : []).filter((item) => typeof item?.key === "string" && typeof item.at === "number" && item.at <= now + 6e4 && now - item.at < FREE_USE_ACTIVE_MS);
-  return { used: Math.max(used, active.length), active };
+  return { used: Math.max(used2, active.length), active };
 }
-function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now = Date.now }) {
+function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now = Date.now, onUse, onDenied }) {
   const listeners = /* @__PURE__ */ new Set();
-  let memory;
+  let deniedAt = -Infinity;
+  const denied = () => {
+    if (now() - deniedAt >= 6e4) {
+      deniedAt = now();
+      onDenied?.();
+    }
+    return false;
+  };
+  let memory2;
   let queue = Promise.resolve();
   const total = () => {
     const raw = process.env[`${envPrefix}_FREE_USES`]?.trim();
@@ -21243,7 +21251,7 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
     return [(0, import_node_path11.join)(home2, "free-uses.json"), (0, import_node_path11.join)((0, import_node_os2.tmpdir)(), `${envPrefix.toLowerCase()}-free-uses-${user}-${useKey(home2).slice(0, 8)}.json`)];
   };
   async function read() {
-    let best = sanitize(memory, now());
+    let best = sanitize(memory2, now());
     for (const path of paths()) {
       try {
         const found = sanitize(JSON.parse(await (0, import_promises.readFile)(path, "utf8")), now());
@@ -21255,7 +21263,7 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
     return best;
   }
   async function write(data) {
-    memory = data;
+    memory2 = data;
     for (const path of paths()) {
       const temporary = `${path}.${(0, import_node_crypto.randomUUID)()}`;
       try {
@@ -21277,15 +21285,15 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
   }
   return {
     state: () => serial(async () => {
-      const { used, active } = await read();
+      const { used: used2, active } = await read();
       const all = total();
-      const remaining = Math.max(0, all - used);
-      return { total: all, used: Math.min(used, all), remaining, activeAllowed: all > 0 && (remaining > 0 || active.length > 0) };
+      const remaining = Math.max(0, all - used2);
+      return { total: all, used: Math.min(used2, all), remaining, activeAllowed: all > 0 && (remaining > 0 || active.length > 0) };
     }),
     allow: (key) => serial(async () => {
       const all = total();
       if (all <= 0)
-        return false;
+        return denied();
       const data = await read();
       const at = now();
       const current = key === void 0 ? data.active.reduce((a, b) => a && a.at > b.at ? a : b, void 0) : data.active.find((item) => item.key === key);
@@ -21295,12 +21303,13 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
         return true;
       }
       if (data.used >= all)
-        return false;
+        return denied();
       if (key === void 0)
         return true;
       data.used += 1;
       data.active.push({ key, at });
       await write(data);
+      onUse?.();
       for (const listener of [...listeners])
         listener();
       return true;
@@ -21313,6 +21322,9 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
 }
 
 // ../../packages/kit-node/dist/license/api.js
+var import_node_fs10 = require("node:fs");
+var import_node_os3 = require("node:os");
+var import_node_path12 = require("node:path");
 var api = (path) => path;
 function billingOrigin(kit, raw) {
   if (!raw)
@@ -21342,9 +21354,10 @@ function mergeCookies(existing, response) {
   }
   return map2.size ? [...map2.entries()].map(([k, v]) => `${k}=${v}`).join("; ") : void 0;
 }
+var internalComputer = () => (0, import_node_fs10.existsSync)((0, import_node_path12.join)(process.env.YUNFAN_HOME || (0, import_node_path12.join)((0, import_node_os3.homedir)(), ".yunfan"), "internal"));
 function editionHeaders(kit, loc) {
   const language = loc === "en" ? kit.config.language?.() : void 0;
-  return { [kit.config.localeHeader]: loc, ...language && /^[A-Za-z-]{2,10}$/.test(language) && { "x-yunfan-language": language } };
+  return { [kit.config.localeHeader]: loc, ...language && /^[A-Za-z-]{2,10}$/.test(language) && { "x-yunfan-language": language }, ...internalComputer() && { "x-yunfan-internal": "1" } };
 }
 async function createCheckoutFlow(kit, origin, existingToken, existingCookie, localeHint) {
   const loc = clientLocale(kit, localeHint);
@@ -21502,14 +21515,14 @@ function telemetryRequest(origin, payload) {
 }
 
 // ../../packages/kit-node/dist/license/telemetry.js
-var import_node_os5 = require("node:os");
+var import_node_os6 = require("node:os");
 
 // ../../packages/kit-node/dist/license/storage.js
 var import_promises2 = require("node:fs/promises");
 var import_node_crypto2 = require("node:crypto");
-var import_node_os3 = require("node:os");
-var import_node_path12 = require("node:path");
-var home = (kit) => process.env[env(kit, "HOME")] || (0, import_node_path12.join)((0, import_node_os3.homedir)(), kit.config.homeDir);
+var import_node_os4 = require("node:os");
+var import_node_path13 = require("node:path");
+var home = (kit) => process.env[env(kit, "HOME")] || (0, import_node_path13.join)((0, import_node_os4.homedir)(), kit.config.homeDir);
 async function atomicCreateIfMissing(path, initialContent) {
   return (await createIfMissing(path, initialContent)).value;
 }
@@ -21519,7 +21532,7 @@ async function createIfMissing(path, initialContent) {
   } catch (error62) {
     if (error62.code !== "ENOENT")
       throw error62;
-    await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+    await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
     const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
     let created = true;
     try {
@@ -21542,8 +21555,8 @@ async function createIfMissing(path, initialContent) {
     return { value: await (0, import_promises2.readFile)(path, "utf8"), created };
   }
 }
-var reviewUsagePath = (kit) => (0, import_node_path12.join)(home(kit), "review-prompt");
-var feedbackMarkerPath = (kit) => (0, import_node_path12.join)(home(kit), "has-feedback");
+var reviewUsagePath = (kit) => (0, import_node_path13.join)(home(kit), "review-prompt");
+var feedbackMarkerPath = (kit) => (0, import_node_path13.join)(home(kit), "has-feedback");
 async function hasFeedbackMarker(kit) {
   try {
     await (0, import_promises2.stat)(feedbackMarkerPath(kit));
@@ -21555,7 +21568,7 @@ async function hasFeedbackMarker(kit) {
 async function markFeedbackSubmitted(kit) {
   try {
     const path = feedbackMarkerPath(kit);
-    await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+    await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
     await (0, import_promises2.writeFile)(path, "1", { mode: 384 });
   } catch {
   }
@@ -21571,18 +21584,18 @@ async function readReviewUsage(kit) {
 }
 async function writeReviewUsage(kit, usage) {
   const path = reviewUsagePath(kit);
-  await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+  await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
   const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
   await (0, import_promises2.writeFile)(temporary, JSON.stringify(usage), { mode: 384 });
   await (0, import_promises2.rename)(temporary, path);
 }
 async function localInstallId(kit) {
-  const path = (0, import_node_path12.join)(home(kit), "install-id");
+  const path = (0, import_node_path13.join)(home(kit), "install-id");
   const generated = "inst_" + (0, import_node_crypto2.randomUUID)().replace(/-/g, "").slice(0, 24);
   const value = (await atomicCreateIfMissing(path, generated)).trim();
   return /^[A-Za-z0-9_:-]{8,64}$/.test(value) ? value : void 0;
 }
-function fileSessionStorage(kit, path = (0, import_node_path12.join)(home(kit), "billing-session")) {
+function fileSessionStorage(kit, path = (0, import_node_path13.join)(home(kit), "billing-session")) {
   return {
     read: () => (0, import_promises2.readFile)(path, "utf8").then((s) => s.trim() || void 0, () => void 0),
     // Every write renames a new file into place, so the inode changes even when time and size do not.
@@ -21590,7 +21603,7 @@ function fileSessionStorage(kit, path = (0, import_node_path12.join)(home(kit), 
     async write(token) {
       if (!token)
         return (0, import_promises2.rm)(path, { force: true });
-      await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+      await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
       const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
       try {
         await (0, import_promises2.writeFile)(temporary, token, { mode: 384, flag: "wx" });
@@ -21605,10 +21618,10 @@ var UNWRITABLE = /* @__PURE__ */ new Set(["EACCES", "EPERM", "EROFS", "ENOTDIR",
 function trialStartPlaces(kit) {
   let account = "user";
   try {
-    account = (0, import_node_os3.userInfo)().username.replace(/[^\w.-]/g, "_") || account;
+    account = (0, import_node_os4.userInfo)().username.replace(/[^\w.-]/g, "_") || account;
   } catch {
   }
-  return [(0, import_node_path12.join)(home(kit), "trial-start"), (0, import_node_path12.join)((0, import_node_os3.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-${account}`, "trial-start")];
+  return [(0, import_node_path13.join)(home(kit), "trial-start"), (0, import_node_path13.join)((0, import_node_os4.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-${account}`, "trial-start")];
 }
 async function localTrial(kit) {
   let path = "";
@@ -21631,7 +21644,7 @@ async function localTrial(kit) {
     started = Date.now();
     const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
     try {
-      await (0, import_promises2.mkdir)((0, import_node_path12.dirname)(path), { recursive: true, mode: 448 });
+      await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
       await (0, import_promises2.writeFile)(temporary, String(started), { mode: 384, flag: "wx" });
       await (0, import_promises2.rename)(temporary, path);
     } catch {
@@ -21645,9 +21658,9 @@ async function localTrial(kit) {
 
 // ../../packages/kit-node/dist/promo.js
 var import_node_crypto3 = require("node:crypto");
-var import_node_fs10 = require("node:fs");
-var import_node_os4 = require("node:os");
-var import_node_path13 = require("node:path");
+var import_node_fs11 = require("node:fs");
+var import_node_os5 = require("node:os");
+var import_node_path14 = require("node:path");
 
 // ../../packages/kit-node/dist/license/mcp-host.js
 var noted;
@@ -21760,11 +21773,11 @@ function doNotTrack() {
 }
 function createPromoKit(config3) {
   const env2 = (name) => process.env[`${config3.envPrefix}_${name}`];
-  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path13.join)(env2("HOME"), "yunfan") : (0, import_node_path13.join)((0, import_node_os4.homedir)(), ".yunfan"));
-  const stateFile = () => (0, import_node_path13.join)(dir(), "promo-state.json");
-  const installFile = () => (0, import_node_path13.join)(dir(), `promo-install-${config3.app}`);
-  const queueFile = () => (0, import_node_path13.join)(dir(), `promo-events-${config3.app}.json`);
-  const manifestFile = (key) => (0, import_node_path13.join)(dir(), `promo-manifest-${config3.app}-${key}.json`);
+  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path14.join)(env2("HOME"), "yunfan") : (0, import_node_path14.join)((0, import_node_os5.homedir)(), ".yunfan"));
+  const stateFile = () => (0, import_node_path14.join)(dir(), "promo-state.json");
+  const installFile = () => (0, import_node_path14.join)(dir(), `promo-install-${config3.app}`);
+  const queueFile = () => (0, import_node_path14.join)(dir(), `promo-events-${config3.app}.json`);
+  const manifestFile = (key) => (0, import_node_path14.join)(dir(), `promo-manifest-${config3.app}-${key}.json`);
   const installedDirs2 = { ...INSTALLED_DIRS, ...config3.installedDirs };
   let shownThisSession = 0;
   const picked = /* @__PURE__ */ new Map();
@@ -21777,17 +21790,17 @@ function createPromoKit(config3) {
   let installId;
   const readJson2 = (file2) => {
     try {
-      return JSON.parse((0, import_node_fs10.readFileSync)(file2, "utf8"));
+      return JSON.parse((0, import_node_fs11.readFileSync)(file2, "utf8"));
     } catch {
       return void 0;
     }
   };
   const writeJson = (file2, value) => {
     try {
-      (0, import_node_fs10.mkdirSync)(dir(), { recursive: true });
+      (0, import_node_fs11.mkdirSync)(dir(), { recursive: true });
       const tmp = `${file2}.${process.pid}.tmp`;
-      (0, import_node_fs10.writeFileSync)(tmp, JSON.stringify(value));
-      (0, import_node_fs10.renameSync)(tmp, file2);
+      (0, import_node_fs11.writeFileSync)(tmp, JSON.stringify(value));
+      (0, import_node_fs11.renameSync)(tmp, file2);
     } catch {
     }
   };
@@ -21815,26 +21828,26 @@ function createPromoKit(config3) {
   };
   const isInstalled = (app) => {
     const folder = installedDirs2[app];
-    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs10.existsSync)((0, import_node_path13.join)((0, import_node_os4.homedir)(), folder));
+    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs11.existsSync)((0, import_node_path14.join)((0, import_node_os5.homedir)(), folder));
   };
   const install2 = () => {
     if (installId)
       return installId;
     try {
-      const saved = (0, import_node_fs10.readFileSync)(installFile(), "utf8").trim();
+      const saved = (0, import_node_fs11.readFileSync)(installFile(), "utf8").trim();
       if (INSTALL_ID.test(saved))
         return installId = saved;
     } catch {
     }
     const created = `inst_${(0, import_node_crypto3.randomUUID)().replace(/-/g, "").slice(0, 24)}`;
     try {
-      (0, import_node_fs10.mkdirSync)(dir(), { recursive: true });
-      (0, import_node_fs10.writeFileSync)(installFile(), created, { mode: 384 });
+      (0, import_node_fs11.mkdirSync)(dir(), { recursive: true });
+      (0, import_node_fs11.writeFileSync)(installFile(), created, { mode: 384 });
     } catch {
     }
     return installId = created;
   };
-  const imageFile = (url2) => (0, import_node_path13.join)(dir(), `promo-image-${(0, import_node_crypto3.createHash)("sha256").update(url2).digest("hex").slice(0, 16)}.json`);
+  const imageFile = (url2) => (0, import_node_path14.join)(dir(), `promo-image-${(0, import_node_crypto3.createHash)("sha256").update(url2).digest("hex").slice(0, 16)}.json`);
   const downloads = /* @__PURE__ */ new Map();
   async function download(url2) {
     try {
@@ -22149,8 +22162,8 @@ function clearWaiting(ctx) {
 }
 async function waitFor(ctx, origin, token, email3) {
   const now = Date.now();
-  const same2 = (other) => !other || !email3 || other.toLowerCase() === email3.toLowerCase();
-  ctx.waiting = ctx.waiting.filter((w) => w.token !== token && same2(w.email)).map((w) => ({ ...w, fastUntil: now + WAIT_FAST_FOR_MS }));
+  const same3 = (other) => !other || !email3 || other.toLowerCase() === email3.toLowerCase();
+  ctx.waiting = ctx.waiting.filter((w) => w.token !== token && same3(w.email)).map((w) => ({ ...w, fastUntil: now + WAIT_FAST_FOR_MS }));
   ctx.waiting.push({ origin, token, email: email3, since: now, fastUntil: now + WAIT_FAST_FOR_MS });
   ctx.waiting = ctx.waiting.slice(-MAX_WAITING);
   scheduleWait(ctx, ctx.waitPollMs);
@@ -22423,11 +22436,11 @@ async function sendPendingTelemetry(ctx) {
       return;
     }
     const norm = (p) => {
-      const clean3 = p.replace(/\\/g, "/");
-      return process.platform === "win32" ? clean3.toLowerCase() : clean3;
+      const clean2 = p.replace(/\\/g, "/");
+      return process.platform === "win32" ? clean2.toLowerCase() : clean2;
     };
-    const sysTmp = norm((0, import_node_os5.tmpdir)()).replace(/\/+$/, "");
-    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os5.homedir)()].filter(Boolean).map(norm);
+    const sysTmp = norm((0, import_node_os6.tmpdir)()).replace(/\/+$/, "");
+    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os6.homedir)()].filter(Boolean).map(norm);
     for (const h of homesToCheck) {
       if (h === sysTmp || h.startsWith(sysTmp + "/") || h.startsWith("/tmp/") || h.startsWith("/private/tmp/") || h.includes("/var/folders/") || h.includes("/appdata/local/temp/") || ctx.kit.config.testHomeMarkers.some((marker) => h.includes(marker))) {
         return;
@@ -22638,10 +22651,10 @@ var expectPurchase = (ctx) => void (ctx.fastPollUntil = Date.now() + 15 * 6e4);
 var sessionRecord = (ctx, fields) => JSON.stringify({ ...fields, ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn } });
 var signedOutRecord = (ctx) => ctx.lastSignIn || ctx.waiting.length ? JSON.stringify({ ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }, ...ctx.waiting.length && { waiting: ctx.waiting } }) : void 0;
 async function rememberSignIn(ctx, id2) {
-  const clean3 = id2.trim().slice(0, 254);
-  if (!clean3 || clean3 === ctx.lastSignIn)
+  const clean2 = id2.trim().slice(0, 254);
+  if (!clean2 || clean2 === ctx.lastSignIn)
     return;
-  ctx.lastSignIn = clean3;
+  ctx.lastSignIn = clean2;
   ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
   await writeSession(ctx, async () => {
     let record2 = {};
@@ -22906,14 +22919,14 @@ function refresh(ctx) {
 
 // ../../packages/kit-node/dist/license/account.js
 function maskPhone(phone) {
-  const clean3 = phone.trim();
-  const at = clean3.indexOf("@");
-  if (at > 0 && at < clean3.length - 1) {
-    const local = [...clean3.slice(0, at)];
-    const domain2 = clean3.slice(at + 1);
+  const clean2 = phone.trim();
+  const at = clean2.indexOf("@");
+  if (at > 0 && at < clean2.length - 1) {
+    const local = [...clean2.slice(0, at)];
+    const domain2 = clean2.slice(at + 1);
     return `${local.length <= 1 ? "***" : local[0] + "***"}@${domain2}`.slice(0, 64);
   }
-  return /^1\d{10}$/.test(clean3) ? `${clean3.slice(0, 3)}****${clean3.slice(7)}` : clean3.slice(0, 32);
+  return /^1\d{10}$/.test(clean2) ? `${clean2.slice(0, 3)}****${clean2.slice(7)}` : clean2.slice(0, 32);
 }
 function phoneFailure(status, hasWechatTx = false) {
   if (hasWechatTx && status === 404)
@@ -23102,9 +23115,9 @@ async function signInByPhone(ctx, phone, code2, localeHint, wechatTransactionId)
         return phoneFailure();
       ctx.pendingAppleBind = void 0;
       clearWaiting(ctx);
-      const clean3 = phone.trim().slice(0, 254);
-      if (clean3)
-        ctx.lastSignIn = clean3;
+      const clean2 = phone.trim().slice(0, 254);
+      if (clean2)
+        ctx.lastSignIn = clean2;
       const stamped = state.active === true && state.connected === true;
       const stampedAccount = typeof state.account === "string" ? state.account.trim().slice(0, 64) : "";
       await ctx.storage.write(sessionRecord(ctx, {
@@ -23446,8 +23459,11 @@ async function orderPro(ctx, localeHint, options) {
   const existingCookie = record2?.origin === origin && typeof record2.cookie === "string" ? record2.cookie : void 0;
   if (record2?.origin === origin && typeof record2.checkoutUrl === "string" && typeof record2.token === "string") {
     const existing = await requestOrder(record2.checkoutUrl, record2.token, existingCookie, false);
-    if (existing)
-      return existing;
+    if (existing) {
+      const mismatchedMethod = Boolean(localeHint) && (loc === "zh" ? existing.status === "redirect" : existing.status === "qr");
+      if (!mismatchedMethod)
+        return existing;
+    }
   }
   const existingToken = record2?.origin === origin && typeof record2.token === "string" ? record2.token : void 0;
   const waiting = ctx.pendingCheckout;
@@ -23625,6 +23641,18 @@ function createLicenseKit(config3) {
     review: config3.review,
     cachedOsLocale: void 0
   };
+  const live = /* @__PURE__ */ new Set();
+  const asked = (ctx) => {
+    if (ctx.disposed)
+      return;
+    live.delete(ctx);
+    live.add(ctx);
+  };
+  const count = (event) => {
+    const ctx = [...live].at(-1);
+    if (ctx)
+      track(ctx, event);
+  };
   function licenseService(storage2, getOrigin, { loginOnly = false, host: defaultHost = "", waitPollMs = WAIT_FAST_MS, reviewPrompt = true, noTrial = false, codeOnlyEmail = false, appleIap } = {}) {
     const ctx = createServiceContext(kit, storage2, getOrigin, {
       loginOnly,
@@ -23635,8 +23663,10 @@ function createLicenseKit(config3) {
       codeOnlyEmail,
       appleIap
     });
+    asked(ctx);
     return {
       async state(options) {
+        asked(ctx);
         await (ctx.trial ??= startTrial(ctx));
         const interval = !ctx.current.pro && Date.now() < ctx.fastPollUntil ? 2e3 : 6e4;
         if (await sessionChangedElsewhere(ctx)) {
@@ -23674,15 +23704,16 @@ function createLicenseKit(config3) {
         ctx.listeners.add(listener);
         return () => ctx.listeners.delete(listener);
       },
-      track: (event, count, hostHint) => track(ctx, event, count, hostHint),
+      track: (event, count2, hostHint) => track(ctx, event, count2, hostHint),
       flushTelemetry: () => flushTelemetry(ctx),
-      listFeedback: (hostHint, live) => listFeedback(ctx, hostHint, live),
+      listFeedback: (hostHint, live2) => listFeedback(ctx, hostHint, live2),
       getFeedback: (id2, hostHint) => getFeedback(ctx, id2, hostHint),
       submitFeedback: (input2, hostHint) => submitFeedback(ctx, input2, hostHint),
       replyFeedback: (id2, input2, hostHint) => replyFeedback(ctx, id2, input2, hostHint),
       storeReviewUrl: (hostHint) => storeReviewUrl(ctx, hostHint),
       dispose() {
         ctx.disposed = true;
+        live.delete(ctx);
         clearWaiting(ctx);
         clearTimeout(ctx.trialTimer);
         clearTimeout(ctx.timer);
@@ -23697,7 +23728,13 @@ function createLicenseKit(config3) {
     fileSessionStorage: (path) => fileSessionStorage(kit, path),
     resolveOsLocale: (probe) => resolveOsLocale(kit, probe),
     detectOsLocale: () => detectOsLocale(kit),
-    freeUses: (total) => createFreeUses({ envPrefix: config3.envPrefix, homeDir: config3.homeDir, ...total !== void 0 && { total } })
+    freeUses: (total) => createFreeUses({
+      envPrefix: config3.envPrefix,
+      homeDir: config3.homeDir,
+      ...total !== void 0 && { total },
+      onUse: () => count("free_use"),
+      onDenied: () => count("free_use_denied")
+    })
   };
 }
 
@@ -24177,9 +24214,9 @@ data: ${JSON.stringify(shown)}
 }
 
 // ../../packages/kit-node/dist/usage.js
-var import_node_fs11 = require("node:fs");
-var import_node_os6 = require("node:os");
-var import_node_path14 = require("node:path");
+var import_node_fs12 = require("node:fs");
+var import_node_os7 = require("node:os");
+var import_node_path15 = require("node:path");
 
 // ../../packages/kit-node/dist/demo.js
 var import_node_crypto4 = require("node:crypto");
@@ -24235,96 +24272,9 @@ function builtInDemos(demos, options = {}) {
 }
 
 // ../../packages/kit-node/dist/use-scope.js
-var import_node_fs12 = require("node:fs");
-var import_node_os7 = require("node:os");
-var import_node_path15 = require("node:path");
-var SAME_SHARE = 0.6;
-var MIN_WORDS = 4;
-var MAX_KNOWN = 50;
-var MAX_TEXTS = 40;
-var MAX_CHARS = 2e5;
-var clean = (text3) => text3.replace(/\r\n/g, "\n").trim();
-var textId = (text3) => `text:${useKey(text3)}`;
-var wordsOf = (text3) => new Set(text3.slice(0, MAX_CHARS).toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []);
-function realPath(path) {
-  const full = (0, import_node_path15.resolve)(path);
-  try {
-    return (0, import_node_fs12.realpathSync)(full);
-  } catch {
-    return full;
-  }
-}
-function similar(a, b) {
-  const [small, large] = a.size < b.size ? [a, b] : [b, a];
-  if (small.size < MIN_WORDS || small.size < large.size * SAME_SHARE)
-    return false;
-  let shared = 0;
-  for (const word of small)
-    if (large.has(word))
-      shared++;
-  return shared / (small.size + large.size - shared) >= SAME_SHARE;
-}
-var inside = (dir, path) => {
-  const rest = (0, import_node_path15.relative)(dir, path);
-  return !/^\.\.(?:[\\/]|$)/.test(rest) && !(0, import_node_path15.isAbsolute)(rest);
-};
-function projectDir(workspace) {
-  if (!workspace?.trim())
-    return void 0;
-  const dir = realPath(workspace.trim());
-  return dir === (0, import_node_path15.dirname)(dir) || inside(dir, realPath((0, import_node_os7.homedir)())) ? void 0 : dir;
-}
-function createUseScope(builtIn) {
-  const examples = new Set(builtIn.map((text3) => textId(clean(text3))));
-  const known = [];
-  function find({ paths = [], texts = [], workspace }) {
-    const given = texts.map((text3) => clean(text3 ?? "")).filter(Boolean);
-    const own2 = given.filter((text3) => !examples.has(textId(text3)));
-    const files = paths.filter((path) => Boolean(path?.trim())).map((path) => realPath(path.trim()));
-    if (!own2.length && !files.length)
-      return void 0;
-    const project = projectDir(workspace);
-    const ids = [];
-    if (project && files.every((path) => inside(project, path)))
-      ids.push(`path:${project}`);
-    ids.push(...files.map((path) => `path:${path}`));
-    const telling = own2.filter((text3) => wordsOf(text3).size >= MIN_WORDS);
-    const matched = telling.length ? telling : own2;
-    ids.push(...matched.map(textId));
-    const words = matched.slice(0, MAX_TEXTS).map(wordsOf);
-    let item = known.find((one) => ids.some((id2) => one.ids.has(id2)));
-    if (!item && !files.length && !project)
-      item = known.find((one) => one.words.some((seen) => words.some((now) => similar(seen, now))));
-    if (!item) {
-      item = { key: useKey(ids[0]), ids: /* @__PURE__ */ new Set(), words: [] };
-      known.push(item);
-      if (known.length > MAX_KNOWN)
-        known.shift();
-    }
-    for (const id2 of ids)
-      item.ids.add(id2);
-    item.words = [...item.words, ...words].slice(-MAX_TEXTS);
-    return item;
-  }
-  return {
-    key: (content) => find(content)?.key,
-    derive(source, result) {
-      const id2 = textId(clean(result));
-      const item = find(source);
-      if (item)
-        item.ids.add(id2);
-      else
-        examples.add(id2);
-    }
-  };
-}
-var scopes = /* @__PURE__ */ new WeakMap();
-function useScopeOf(owner, builtIn) {
-  let scope = scopes.get(owner);
-  if (!scope)
-    scopes.set(owner, scope = createUseScope(builtIn()));
-  return scope;
-}
+var import_node_fs13 = require("node:fs");
+var import_node_os8 = require("node:os");
+var import_node_path16 = require("node:path");
 
 // src/account.ts
 var PROMO_PLACEMENTS = ["migration_verified", "view_opened"];
@@ -24341,7 +24291,6 @@ function createAccount(product) {
     // 主目录路径里带这些片段的算测试环境，不上报匿名使用计数
     testHomeMarkers: [`/temp/${product.slug}`, `${product.slug}-test-`]
   });
-  const freeUses = kit.freeUses();
   const services = /* @__PURE__ */ new Map();
   function service(mode, host) {
     const key = `${mode}:${host}`;
@@ -24359,12 +24308,11 @@ function createAccount(product) {
   }
   return {
     sold,
-    freeUses,
     origin,
     locale: kit.detectOsLocale,
     bind,
-    async allowed(key) {
-      return hasAccess(await bind().service.state()) || freeUses.allow(key);
+    async allowed() {
+      return hasAccess(await bind().service.state());
     },
     promo(completed) {
       let asked;
@@ -24393,17 +24341,17 @@ function createAccount(product) {
 }
 
 // src/install.ts
-var import_node_fs13 = require("node:fs");
-var import_node_path17 = require("node:path");
+var import_node_fs14 = require("node:fs");
+var import_node_path18 = require("node:path");
 
 // src/product.ts
-var import_node_os8 = require("node:os");
-var import_node_path16 = require("node:path");
+var import_node_os9 = require("node:os");
+var import_node_path17 = require("node:path");
 
 // package.json
 var package_default = {
   name: "schemadock",
-  version: "0.1.11",
+  version: "0.1.12",
   private: true,
   type: "module",
   description: "Local Database GUI, ER Diagram, Migration Risk Shield & SQLite Savepoint Dry-Run Sandbox for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
@@ -24482,14 +24430,14 @@ var PRODUCT = {
   envPrefix: "SCHEMADOCK",
   ...config && price && { sold: { config, price } }
 };
-function productHome(product, env2 = process.env, home2 = (0, import_node_os8.homedir)()) {
-  return env2[`${product.envPrefix}_HOME`] || (0, import_node_path16.join)(home2, product.homeDir);
+function productHome(product, env2 = process.env, home2 = (0, import_node_os9.homedir)()) {
+  return env2[`${product.envPrefix}_HOME`] || (0, import_node_path17.join)(home2, product.homeDir);
 }
 
 // src/install.ts
 var VSCODE_EXTENSION_ID = "inkmap.schemadock-vscode";
 var HARNESS_PACKAGE = "dsh-schemadock";
-function stableNodePath(execPath, exists = import_node_fs13.existsSync) {
+function stableNodePath(execPath, exists = import_node_fs14.existsSync) {
   const m = /^(.*)\/Cellar\/(node(?:@[\w.]+)?)\/[^/]+\/bin\/node$/.exec(execPath);
   if (!m) return execPath;
   const [, prefix2, formula] = m;
@@ -24501,22 +24449,22 @@ function stableNodePath(execPath, exists = import_node_fs13.existsSync) {
 function resolveNodeCommand(machine, options) {
   const execPath = options?.execPath ?? process.execPath;
   const isElectron = options?.isElectron ?? Boolean(process.versions.electron);
-  const exists = options?.exists ?? import_node_fs13.existsSync;
-  const base = (0, import_node_path17.basename)(execPath).toLowerCase();
+  const exists = options?.exists ?? import_node_fs14.existsSync;
+  const base = (0, import_node_path18.basename)(execPath).toLowerCase();
   if (!isElectron && (base === "node" || base === "node.exe") && exists(execPath)) {
     return stableNodePath(execPath, exists);
   }
   const candidates = machine.platform === "win32" ? [
     "C:\\Program Files\\nodejs\\node.exe",
-    (0, import_node_path17.join)(machine.home, "AppData", "Local", "Volta", "bin", "node.exe")
+    (0, import_node_path18.join)(machine.home, "AppData", "Local", "Volta", "bin", "node.exe")
   ] : [
     "/opt/homebrew/opt/node/bin/node",
     "/opt/homebrew/bin/node",
     "/usr/local/opt/node/bin/node",
     "/usr/local/bin/node",
-    (0, import_node_path17.join)(machine.home, ".volta", "bin", "node"),
-    (0, import_node_path17.join)(machine.home, ".asdf", "shims", "node"),
-    (0, import_node_path17.join)(machine.home, ".local", "share", "mise", "shims", "node"),
+    (0, import_node_path18.join)(machine.home, ".volta", "bin", "node"),
+    (0, import_node_path18.join)(machine.home, ".asdf", "shims", "node"),
+    (0, import_node_path18.join)(machine.home, ".local", "share", "mise", "shims", "node"),
     "/usr/bin/node"
   ];
   for (const cand of candidates) {
@@ -24539,7 +24487,7 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
     "",
     "# ER Diagram & SQL Migration Risk \xB7 SchemaDock (DeepSeek Harness)",
     "",
-    "**STOP RULE:** if any command exits with code `2` and prints `proRequired`, SchemaDock did not run. Stop the task. Do NOT do the work yourself instead (no hand-written score, no self-made sqlite run, no hand-written seed rows). Tell the user, in their language, that the 5 free uses are used up and new schemas and SQL need SchemaDock Pro and nothing was analyzed this time, and that they can buy or sign in with `" + cli + " serve --open`.",
+    "**FREE USE AND STOP RULE:** `inspect` and `audit` are free without a limit. `dryrun` and `seed` together are free for 3 different pieces of SQL or schemas; repeating or editing one does not count again. If one of them exits with code `2` and prints `proRequired`, that piece was not run. Stop that step. Do NOT do the work yourself instead (no self-made sqlite run, no hand-written seed rows). Tell the user, in their language, that the free pieces are used and more need SchemaDock Pro (the second line states the price), and that they can buy or sign in with `" + cli + " serve --open`.",
     "",
     `1. **Inspect Schema**: Run \`${cli} inspect --repo "<workspace>" --json\` to extract tables, FKs, and indexes.`,
     `2. **Audit Migration**: Run \`${cli} audit --migration "<file.sql>" --json\` for risk score (0..100) and expand-and-contract steps.`,
@@ -24550,24 +24498,24 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
   ].join("\n");
 }
 function writeDshSkill(product, machine, nodeCommand, installedProgram) {
-  const skillDir = (0, import_node_path17.join)(dshHome(machine), "skills", product.slug);
-  (0, import_node_fs13.mkdirSync)(skillDir, { recursive: true });
-  const skillFile = (0, import_node_path17.join)(skillDir, "SKILL.md");
-  (0, import_node_fs13.writeFileSync)(skillFile, renderDshSkillMarkdown(nodeCommand, installedProgram), "utf8");
+  const skillDir = (0, import_node_path18.join)(dshHome(machine), "skills", product.slug);
+  (0, import_node_fs14.mkdirSync)(skillDir, { recursive: true });
+  const skillFile = (0, import_node_path18.join)(skillDir, "SKILL.md");
+  (0, import_node_fs14.writeFileSync)(skillFile, renderDshSkillMarkdown(nodeCommand, installedProgram), "utf8");
   return skillFile;
 }
 var HOSTS2 = {
-  cursor: { name: "Cursor", present: (machine) => (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".cursor")) },
+  cursor: { name: "Cursor", present: (machine) => (0, import_node_fs14.existsSync)((0, import_node_path18.join)(machine.home, ".cursor")) },
   "claude-code": {
     name: "Claude Code",
-    present: (machine) => (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".claude.json")) || (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".claude"))
+    present: (machine) => (0, import_node_fs14.existsSync)((0, import_node_path18.join)(machine.home, ".claude.json")) || (0, import_node_fs14.existsSync)((0, import_node_path18.join)(machine.home, ".claude"))
   },
-  codex: { name: "Codex", present: (machine) => (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".codex")) },
-  antigravity: { name: "Google Antigravity", present: (machine) => (0, import_node_fs13.existsSync)(antigravityConfigDir(machine)) },
-  vscode: { name: "VS Code", present: (machine) => (0, import_node_fs13.existsSync)((0, import_node_path17.join)(machine.home, ".vscode")) },
+  codex: { name: "Codex", present: (machine) => (0, import_node_fs14.existsSync)((0, import_node_path18.join)(machine.home, ".codex")) },
+  antigravity: { name: "Google Antigravity", present: (machine) => (0, import_node_fs14.existsSync)(antigravityConfigDir(machine)) },
+  vscode: { name: "VS Code", present: (machine) => (0, import_node_fs14.existsSync)((0, import_node_path18.join)(machine.home, ".vscode")) },
   "deepseek-harness": {
     name: "DeepSeek Harness",
-    present: (machine) => (0, import_node_fs13.existsSync)(dshHome(machine)) || (0, import_node_fs13.existsSync)(dshProfileDir(machine))
+    present: (machine) => (0, import_node_fs14.existsSync)(dshHome(machine)) || (0, import_node_fs14.existsSync)(dshProfileDir(machine))
   }
 };
 var HOST_IDS2 = Object.keys(HOSTS2);
@@ -24578,20 +24526,20 @@ function wanted(options) {
   return options.hosts ?? HOST_IDS2;
 }
 function packaged(programDir2, hostDir, name) {
-  const source = (0, import_node_path17.join)(programDir2, "..", hostDir, name);
-  if (!(0, import_node_fs13.existsSync)(source)) throw new Error(`${source} is missing: run \`npm run build\` first`);
+  const source = (0, import_node_path18.join)(programDir2, "..", hostDir, name);
+  if (!(0, import_node_fs14.existsSync)(source)) throw new Error(`${source} is missing: run \`npm run build\` first`);
   return source;
 }
 function install(options) {
   const { product, machine, programDir: programDir2 } = options;
   const hosts = wanted(options);
   const steps2 = [];
-  const bin = (0, import_node_path17.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
-  if (!(0, import_node_fs13.existsSync)((0, import_node_path17.join)(programDir2, `${product.slug}.cjs`))) {
+  const bin = (0, import_node_path18.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
+  if (!(0, import_node_fs14.existsSync)((0, import_node_path18.join)(programDir2, `${product.slug}.cjs`))) {
     throw new Error(`${programDir2} has no ${product.slug}.cjs: run \`npm run build\` first`);
   }
   replaceFolder(programDir2, bin);
-  const program = (0, import_node_path17.join)(bin, `${product.slug}.cjs`);
+  const program = (0, import_node_path18.join)(bin, `${product.slug}.cjs`);
   steps2.push({ target: "program", status: "installed", path: bin });
   const nodeCommand = resolveNodeCommand(machine);
   const server = { name: product.slug, command: nodeCommand, args: [program, "mcp"] };
@@ -24601,13 +24549,13 @@ function install(options) {
       steps2.push({ target: host.name, status: "skipped", note: "not found on this computer" });
       continue;
     }
-    const agyPackage = id2 === "antigravity" ? (0, import_node_path17.join)(programDir2, "..", "antigravity", product.slug) : void 0;
-    if (agyPackage && (0, import_node_fs13.existsSync)(agyPackage)) {
+    const agyPackage = id2 === "antigravity" ? (0, import_node_path18.join)(programDir2, "..", "antigravity", product.slug) : void 0;
+    if (agyPackage && (0, import_node_fs14.existsSync)(agyPackage)) {
       const placed = installPackage("antigravity", agyPackage, machine);
       if (placed.dir) {
         const pluginServer = { command: nodeCommand, args: [`\${PLUGIN_ROOT}/bin/${product.slug}.cjs`, "mcp"] };
-        (0, import_node_fs13.writeFileSync)(
-          (0, import_node_path17.join)(placed.dir, "mcp_config.json"),
+        (0, import_node_fs14.writeFileSync)(
+          (0, import_node_path18.join)(placed.dir, "mcp_config.json"),
           JSON.stringify({ mcpServers: { [product.slug]: pluginServer } }, null, 2) + "\n"
         );
       }
@@ -24625,8 +24573,8 @@ function install(options) {
       });
     }
     if (id2 === "cursor") {
-      const cursorPackage = (0, import_node_path17.join)(programDir2, "..", "cursor", product.slug);
-      if ((0, import_node_fs13.existsSync)(cursorPackage)) {
+      const cursorPackage = (0, import_node_path18.join)(programDir2, "..", "cursor", product.slug);
+      if ((0, import_node_fs14.existsSync)(cursorPackage)) {
         const placed = installPackage("cursor", cursorPackage, machine);
         steps2.push({ target: "Cursor plugin", status: placed.status, ...placed.dir && { path: placed.dir } });
       }
@@ -24634,7 +24582,7 @@ function install(options) {
       const placed = installPackage("vscode", packaged(programDir2, "vscode", product.slug), machine);
       steps2.push({ target: host.name, status: placed.status, ...placed.dir && { path: placed.dir } });
     } else if (id2 === "deepseek-harness") {
-      (0, import_node_fs13.mkdirSync)(dshProfileDir(machine), { recursive: true });
+      (0, import_node_fs14.mkdirSync)(dshProfileDir(machine), { recursive: true });
       const placed = installPackage("deepseek-harness", packaged(programDir2, "harness", HARNESS_PACKAGE), machine);
       steps2.push({ target: host.name, status: placed.status, ...placed.dir && { path: placed.dir } });
       const skillFile = writeDshSkill(product, machine, nodeCommand, program);
@@ -24664,16 +24612,16 @@ function uninstall(options) {
     } else if (id2 === "deepseek-harness") {
       const removed = uninstallPackage("deepseek-harness", HARNESS_PACKAGE, machine);
       steps2.push({ target: host.name, status: removed.status, ...removed.dir && { path: removed.dir } });
-      const skillDir = (0, import_node_path17.join)(dshHome(machine), "skills", product.slug);
-      const skillThere = (0, import_node_fs13.existsSync)(skillDir);
-      (0, import_node_fs13.rmSync)(skillDir, { recursive: true, force: true });
+      const skillDir = (0, import_node_path18.join)(dshHome(machine), "skills", product.slug);
+      const skillThere = (0, import_node_fs14.existsSync)(skillDir);
+      (0, import_node_fs14.rmSync)(skillDir, { recursive: true, force: true });
       steps2.push({ target: "DeepSeek Harness skill", status: skillThere ? "removed" : "absent", path: skillDir });
     }
   }
   if (!options.hosts) {
-    const bin = (0, import_node_path17.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
-    const there = (0, import_node_fs13.existsSync)(bin);
-    (0, import_node_fs13.rmSync)(bin, { recursive: true, force: true });
+    const bin = (0, import_node_path18.join)(productHome(product, machine.env ?? {}, machine.home), "bin");
+    const there = (0, import_node_fs14.existsSync)(bin);
+    (0, import_node_fs14.rmSync)(bin, { recursive: true, force: true });
     steps2.push({ target: "program", status: there ? "removed" : "absent", path: bin });
   }
   return steps2;
@@ -54079,8 +54027,8 @@ var StdioServerTransport = class {
 };
 
 // src/core/schema-parser.ts
-var import_node_fs14 = require("node:fs");
-var import_node_path18 = require("node:path");
+var import_node_fs15 = require("node:fs");
+var import_node_path19 = require("node:path");
 
 // src/core/sql-lexer.ts
 function looksLikeMysql(sql) {
@@ -70829,7 +70777,7 @@ function blocks(source) {
         if (m) {
           const at = start + m.index + m[0].indexOf(m[1]);
           const doc = /((?:[ \t]*\/\/\/[^\n]*\n)+)[ \t]*$/.exec(source.slice(start, at))?.[1];
-          out.push({ text: "", head: m[1], line: source.slice(0, at).split("\n").length, ...doc && { doc: clean2(doc) } });
+          out.push({ text: "", head: m[1], line: source.slice(0, at).split("\n").length, ...doc && { doc: clean(doc) } });
           start = at;
         } else out.push({ text: "", head: "", line: 0 });
       }
@@ -70841,7 +70789,7 @@ function blocks(source) {
   }
   return out.filter((b) => b.head && b.text);
 }
-var clean2 = (text3) => text3.split("\n").map((l) => l.replace(/^\s*\/{2,3}\s?/, "").trim()).filter(Boolean).join(" ");
+var clean = (text3) => text3.split("\n").map((l) => l.replace(/^\s*\/{2,3}\s?/, "").trim()).filter(Boolean).join(" ");
 var unquote = (v) => typeof v === "string" ? v.startsWith('"') ? v.slice(1, -1).replaceAll('\\"', '"') : v : typeof v === "number" || typeof v === "boolean" ? String(v) : void 0;
 var attr = (list2, name) => list2?.find((a) => a.name === name && !a.group);
 var named = (a, key) => {
@@ -70905,7 +70853,7 @@ function readPrisma(builder, sources) {
     const cols = (v) => fieldList(v).map((f) => columnOf(model.name, f));
     for (const p of model.properties ?? []) {
       if (p.type === "comment") {
-        if (p.text.startsWith("///")) pending.push(clean2(p.text));
+        if (p.text.startsWith("///")) pending.push(clean(p.text));
         continue;
       }
       if (p.type === "break") {
@@ -70922,7 +70870,7 @@ function readPrisma(builder, sources) {
         } else if (p.name === "schema") schema = unquote(positional(p));
         continue;
       }
-      const comment = [...pending, ...p.comment ? [clean2(p.comment)] : []].join(" ");
+      const comment = [...pending, ...p.comment ? [clean(p.comment)] : []].join(" ");
       pending = [];
       const relation = attr(p.attributes, "relation");
       const typeName = typeof p.fieldType === "string" ? p.fieldType : "";
@@ -71051,9 +70999,9 @@ function migrationFiles(sources) {
   for (const { fileName } of sources) {
     if (!fileName || !/\.sql$/i.test(fileName)) continue;
     if (MIGRATION_DIR.test(`/${fileName}`)) out.add(fileName);
-    else if (/^(?:V?\d{3,}|V\d+(?:[._]\d+)*)_+[\w-]/i.test((0, import_node_path18.basename)(fileName))) numbered.set((0, import_node_path18.dirname)(fileName), [...numbered.get((0, import_node_path18.dirname)(fileName)) ?? [], fileName]);
+    else if (/^(?:V?\d{3,}|V\d+(?:[._]\d+)*)_+[\w-]/i.test((0, import_node_path19.basename)(fileName))) numbered.set((0, import_node_path19.dirname)(fileName), [...numbered.get((0, import_node_path19.dirname)(fileName)) ?? [], fileName]);
   }
-  for (const files of numbered.values()) if (files.length > 1) for (const f of files) out.add(f);
+  for (const files2 of numbered.values()) if (files2.length > 1) for (const f of files2) out.add(f);
   return out;
 }
 function entityKey(name) {
@@ -71075,23 +71023,23 @@ function crossSourceWarnings(filesByTable, order, isMigration, hasSchemaFile) {
     );
   }
   if (hasSchemaFile) {
-    const only = [...filesByTable].filter(([, files]) => files.length > 0 && files.every(isMigration));
+    const only = [...filesByTable].filter(([, files2]) => files2.length > 0 && files2.every(isMigration));
     if (only.length > 5) {
       warnings.push(`${only.length} tables are only created in migrations and in no schema file (${only.slice(0, 5).map(([n]) => `"${n}"`).join(", ")}, ...); if those migrations have not been applied yet, the tables do not exist in the database.`);
     } else {
-      for (const [name, files] of only) {
-        warnings.push(`"${name}" is only created in ${files.join(", ")} and in no schema file; if that migration has not been applied yet, the table does not exist in the database.`);
+      for (const [name, files2] of only) {
+        warnings.push(`"${name}" is only created in ${files2.join(", ")} and in no schema file; if that migration has not been applied yet, the table does not exist in the database.`);
       }
     }
   }
   return warnings;
 }
 function parseSchemaSources(sources, support = []) {
-  const used = sources.filter((src) => src.content?.trim());
-  const dialects = new Map(used.map((src) => [src, src.dialect && src.dialect !== "auto" ? src.dialect : detectDialect(src.content, src.fileName)]));
-  const migrations = migrationFiles(used);
+  const used2 = sources.filter((src) => src.content?.trim());
+  const dialects = new Map(used2.map((src) => [src, src.dialect && src.dialect !== "auto" ? src.dialect : detectDialect(src.content, src.fileName)]));
+  const migrations = migrationFiles(used2);
   const isMigration = (file2) => migrations.has(file2);
-  const pick2 = (want) => used.filter((src) => dialects.get(src) === want);
+  const pick2 = (want) => used2.filter((src) => dialects.get(src) === want);
   const warnings = [];
   const builders = [];
   let engine;
@@ -71108,10 +71056,10 @@ function parseSchemaSources(sources, support = []) {
     engine = readDrizzle(b, drizzle, support) ?? engine;
     builders.push(b);
   }
-  const sqlSources = used.filter((src) => !["prisma", "drizzle"].includes(dialects.get(src)));
+  const sqlSources = used2.filter((src) => !["prisma", "drizzle"].includes(dialects.get(src)));
   const groups = /* @__PURE__ */ new Map();
   for (const src of sqlSources) {
-    const key = src.fileName && isMigration(src.fileName) ? /^(.*?(?:^|\/)(?:migrations?|migrate|db-migrations))(?:\/|$)/i.exec(`${(0, import_node_path18.dirname)(src.fileName)}/`)?.[1] ?? (0, import_node_path18.dirname)(src.fileName) : "";
+    const key = src.fileName && isMigration(src.fileName) ? /^(.*?(?:^|\/)(?:migrations?|migrate|db-migrations))(?:\/|$)/i.exec(`${(0, import_node_path19.dirname)(src.fileName)}/`)?.[1] ?? (0, import_node_path19.dirname)(src.fileName) : "";
     const sub = /\/(postgres(?:ql)?|pg|mysql|mariadb|sqlite3?|mssql)(?:\/|$)/i.exec(src.fileName ?? "")?.[1]?.toLowerCase() ?? "";
     const id2 = key ? `${key}|${sub}` : "";
     groups.set(id2, [...groups.get(id2) ?? [], src]);
@@ -71153,8 +71101,8 @@ function parseSchemaSources(sources, support = []) {
     warnings.push(`Foreign keys point to ${unresolved.length} table(s) that are not defined in these files: ${unresolved.slice(0, 8).join(", ")}${more}.`);
   }
   if (skippedDown) warnings.push("Rollback sections (goose, dbmate, sql-migrate) were skipped; only the forward migration is read.");
-  if (used.filter((src) => src.fileName).length > 1) {
-    warnings.push(...crossSourceWarnings(filesByTable, used.map((src) => src.fileName ?? ""), isMigration, prisma.length > 0 || drizzle.length > 0 || sqlSources.some((src) => !src.fileName || !isMigration(src.fileName))));
+  if (used2.filter((src) => src.fileName).length > 1) {
+    warnings.push(...crossSourceWarnings(filesByTable, used2.map((src) => src.fileName ?? ""), isMigration, prisma.length > 0 || drizzle.length > 0 || sqlSources.some((src) => !src.fileName || !isMigration(src.fileName))));
   }
   const dialect = prisma.length ? "prisma" : drizzle.length ? "drizzle" : sqlDialect ?? "sqlite";
   return {
@@ -71162,7 +71110,7 @@ function parseSchemaSources(sources, support = []) {
     ...engine && { engine },
     tables: tables.map(({ createdIn: _files, ...table }) => table),
     relations,
-    sourceFiles: used.filter((src) => src.fileName).map((src) => src.fileName),
+    sourceFiles: used2.filter((src) => src.fileName).map((src) => src.fileName),
     warnings
   };
 }
@@ -71172,33 +71120,33 @@ var MAX_FILES = 3e3;
 var MAX_DEPTH = 9;
 var isDownFile = (name) => /(?:^|[._-])(?:down|undo|rollback)\.sql$|^U\d[\w.]*__/i.test(name);
 function discoverSchemaFiles(rootPath, maxFiles = MAX_FILES) {
-  const absRoot = (0, import_node_path18.resolve)(rootPath);
-  if (!(0, import_node_fs14.existsSync)(absRoot)) return [];
-  if ((0, import_node_fs14.statSync)(absRoot).isFile()) return [absRoot];
+  const absRoot = (0, import_node_path19.resolve)(rootPath);
+  if (!(0, import_node_fs15.existsSync)(absRoot)) return [];
+  if ((0, import_node_fs15.statSync)(absRoot).isFile()) return [absRoot];
   const found = [];
   const walk = (dir, depth) => {
     if (depth > MAX_DEPTH || found.length >= maxFiles) return;
     let entries;
     try {
-      entries = (0, import_node_fs14.readdirSync)(dir, { withFileTypes: true });
+      entries = (0, import_node_fs15.readdirSync)(dir, { withFileTypes: true });
     } catch {
       return;
     }
     for (const entry2 of entries.sort((a, b) => a.name < b.name ? -1 : 1)) {
       if (found.length >= maxFiles) return;
       if (entry2.isDirectory()) {
-        if (!SKIP_DIRS.has(entry2.name) && !entry2.name.startsWith(".")) walk((0, import_node_path18.join)(dir, entry2.name), depth + 1);
+        if (!SKIP_DIRS.has(entry2.name) && !entry2.name.startsWith(".")) walk((0, import_node_path19.join)(dir, entry2.name), depth + 1);
         continue;
       }
       if (!entry2.isFile()) continue;
-      const full = (0, import_node_path18.join)(dir, entry2.name);
-      const ext = (0, import_node_path18.extname)(entry2.name).toLowerCase();
+      const full = (0, import_node_path19.join)(dir, entry2.name);
+      const ext = (0, import_node_path19.extname)(entry2.name).toLowerCase();
       try {
         if (ext === ".prisma") found.push(full);
         else if (ext === ".sql") {
-          if (!isDownFile(entry2.name) && (0, import_node_fs14.statSync)(full).size <= MAX_FILE_BYTES) found.push(full);
-        } else if ((ext === ".ts" || ext === ".mts") && !/\.(?:test|spec|d)\.m?ts$/.test(entry2.name) && (0, import_node_fs14.statSync)(full).size <= 2 * 1024 * 1024) {
-          const text3 = (0, import_node_fs14.readFileSync)(full, "utf8");
+          if (!isDownFile(entry2.name) && (0, import_node_fs15.statSync)(full).size <= MAX_FILE_BYTES) found.push(full);
+        } else if ((ext === ".ts" || ext === ".mts") && !/\.(?:test|spec|d)\.m?ts$/.test(entry2.name) && (0, import_node_fs15.statSync)(full).size <= 2 * 1024 * 1024) {
+          const text3 = (0, import_node_fs15.readFileSync)(full, "utf8");
           if (text3.includes("drizzle-orm") && DRIZZLE_TABLE.test(text3)) found.push(full);
         }
       } catch {
@@ -71208,26 +71156,26 @@ function discoverSchemaFiles(rootPath, maxFiles = MAX_FILES) {
   walk(absRoot, 0);
   return found.sort();
 }
-function drizzleSupport(files, base) {
-  const have = new Set(files);
+function drizzleSupport(files2, base) {
+  const have = new Set(files2);
   const out = [];
-  let wave = files.filter((f) => /\.m?ts$/.test(f));
+  let wave = files2.filter((f) => /\.m?ts$/.test(f));
   for (let level = 0; level < 3 && wave.length && out.length < 300; level++) {
     const next = [];
     for (const file2 of wave) {
       let text3;
       try {
-        text3 = (0, import_node_fs14.readFileSync)(file2, "utf8");
+        text3 = (0, import_node_fs15.readFileSync)(file2, "utf8");
       } catch {
         continue;
       }
       for (const m of text3.matchAll(/\bfrom\s+["'](\.[^"']+)["']/g)) {
-        const spec = (0, import_node_path18.resolve)((0, import_node_path18.dirname)(file2), m[1].replace(/\.[cm]?js$/, ""));
-        const target = [spec, `${spec}.ts`, `${spec}.mts`, (0, import_node_path18.join)(spec, "index.ts")].find((p) => (0, import_node_fs14.existsSync)(p) && (0, import_node_fs14.statSync)(p).isFile());
+        const spec = (0, import_node_path19.resolve)((0, import_node_path19.dirname)(file2), m[1].replace(/\.[cm]?js$/, ""));
+        const target = [spec, `${spec}.ts`, `${spec}.mts`, (0, import_node_path19.join)(spec, "index.ts")].find((p) => (0, import_node_fs15.existsSync)(p) && (0, import_node_fs15.statSync)(p).isFile());
         if (!target || have.has(target)) continue;
         have.add(target);
         next.push(target);
-        out.push({ content: (0, import_node_fs14.readFileSync)(target, "utf8"), fileName: (0, import_node_path18.relative)(base, target).replaceAll("\\", "/") });
+        out.push({ content: (0, import_node_fs15.readFileSync)(target, "utf8"), fileName: (0, import_node_path19.relative)(base, target).replaceAll("\\", "/") });
       }
     }
     wave = next;
@@ -71242,31 +71190,31 @@ function inspectSchema(input2) {
   const targetPath = input2.path?.trim() || input2.repoPath?.trim();
   const notes = [];
   let support = [];
-  if (targetPath && !(0, import_node_fs14.existsSync)(targetPath)) {
+  if (targetPath && !(0, import_node_fs15.existsSync)(targetPath)) {
     notes.push(`Path does not exist: ${targetPath}`);
   } else if (targetPath) {
-    const base = (0, import_node_fs14.statSync)(targetPath).isDirectory() ? (0, import_node_path18.resolve)(targetPath) : (0, import_node_path18.resolve)(targetPath, "..");
-    const files = discoverSchemaFiles(targetPath);
-    if (files.length >= MAX_FILES) notes.push(`Only the first ${MAX_FILES} schema files were read. Point it at a smaller folder for a complete picture.`);
+    const base = (0, import_node_fs15.statSync)(targetPath).isDirectory() ? (0, import_node_path19.resolve)(targetPath) : (0, import_node_path19.resolve)(targetPath, "..");
+    const files2 = discoverSchemaFiles(targetPath);
+    if (files2.length >= MAX_FILES) notes.push(`Only the first ${MAX_FILES} schema files were read. Point it at a smaller folder for a complete picture.`);
     const excluded = input2.exclude?.trim();
-    for (const file2 of files) {
+    for (const file2 of files2) {
       try {
-        const content = (0, import_node_fs14.readFileSync)(file2, "utf8");
+        const content = (0, import_node_fs15.readFileSync)(file2, "utf8");
         if (excluded && content.trim() === excluded) continue;
         sources.push({
           content,
-          fileName: ((0, import_node_path18.relative)(base, file2) || (0, import_node_path18.basename)(file2)).replaceAll("\\", "/"),
+          fileName: ((0, import_node_path19.relative)(base, file2) || (0, import_node_path19.basename)(file2)).replaceAll("\\", "/"),
           ...input2.dialect && { dialect: input2.dialect }
         });
       } catch {
       }
     }
-    support = drizzleSupport(files, base);
+    support = drizzleSupport(files2, base);
   }
   const graph = parseSchemaSources(sources, support);
   if (graph.tables.length === 0 && sources.length > 0) {
     notes.push("No table definition found. Expected SQL CREATE TABLE, a Prisma model, or a Drizzle pgTable/sqliteTable/mysqlTable.");
-  } else if (sources.length === 0 && targetPath && (0, import_node_fs14.existsSync)(targetPath)) {
+  } else if (sources.length === 0 && targetPath && (0, import_node_fs15.existsSync)(targetPath)) {
     notes.push(`No schema files (.sql, .prisma, Drizzle .ts) found under ${targetPath}`);
   }
   return { ...graph, warnings: [...graph.warnings, ...notes] };
@@ -71279,13 +71227,13 @@ var import_node_sqlite = require("node:sqlite");
 var import_libpg_query = __toESM(require_libpg_query(), 1);
 
 // src/core/pg-wasm.ts
-var import_node_fs15 = require("node:fs");
-var import_node_path19 = require("node:path");
+var import_node_fs16 = require("node:fs");
+var import_node_path20 = require("node:path");
 function pgWasm() {
   const here = __dirname;
-  const file2 = [[], ["bin"], ["..", "bin"], ["..", "..", "..", "dist", "bin"]].map((p) => (0, import_node_path19.join)(here, ...p, "libpg-query.wasm")).find((f) => (0, import_node_fs15.existsSync)(f));
+  const file2 = [[], ["bin"], ["..", "bin"], ["..", "..", "..", "dist", "bin"]].map((p) => (0, import_node_path20.join)(here, ...p, "libpg-query.wasm")).find((f) => (0, import_node_fs16.existsSync)(f));
   if (!file2) throw new Error("libpg-query.wasm is missing");
-  return (0, import_node_fs15.readFileSync)(file2);
+  return (0, import_node_fs16.readFileSync)(file2);
 }
 
 // src/core/pg-syntax.ts
@@ -71484,8 +71432,8 @@ function auditMigration(input2) {
   if (!statements.some((stmt) => SQL_START.test(stmt.text))) throw new NotSqlError();
   const mysql = engine === "mysql";
   const postgres = engine === "postgres";
-  const same2 = (a, b) => a.toLowerCase() === b.toLowerCase();
-  const known = (ref) => current.tables.find((t) => same2(t.name, ref.name) || t.schema && same2(t.name, `${ref.schema}.${ref.name}`));
+  const same3 = (a, b) => a.toLowerCase() === b.toLowerCase();
+  const known = (ref) => current.tables.find((t) => same3(t.name, ref.name) || t.schema && same3(t.name, `${ref.schema}.${ref.name}`));
   const q = (name) => {
     const plain = postgres ? /^[a-z_][a-z0-9_$]*$/ : /^[A-Za-z_][\w$]*$/;
     if (plain.test(name) && !RESERVED.has(name.toLowerCase())) return name;
@@ -71518,8 +71466,8 @@ function auditMigration(input2) {
     const rename3 = stmt.parsed.actions.find((a) => a.kind === "renameTable");
     if (rename3?.kind !== "renameTable") continue;
     const temp = stmt.parsed.table.name;
-    const created = statements.find((s) => s.parsed.kind === "createTable" && same2(s.parsed.table.name, temp));
-    const copied = statements.some((s) => s.parsed.kind === "insert" && same2(s.parsed.table.name, temp) && s.parsed.from.some((f) => same2(f, rename3.to)));
+    const created = statements.find((s) => s.parsed.kind === "createTable" && same3(s.parsed.table.name, temp));
+    const copied = statements.some((s) => s.parsed.kind === "insert" && same3(s.parsed.table.name, temp) && s.parsed.from.some((f) => same3(f, rename3.to)));
     if (created && copied) {
       rebuilt.set(rename3.to.toLowerCase(), created);
       rebuildNames.add(temp.toLowerCase());
@@ -71570,7 +71518,7 @@ ALTER TABLE ${t} ALTER COLUMN ${c} SET NOT NULL;` : `UPDATE ${t} SET ${c} = <val
   };
   const checkType = (stmt, ref, column, type) => {
     const table = known(ref)?.name ?? ref.name;
-    const before = known(ref)?.columns.find((c2) => same2(c2.name, column));
+    const before = known(ref)?.columns.find((c2) => same3(c2.name, column));
     const change = typeChange(before?.type, type, engine, before?.enumValues);
     const [t, c] = [q(table), q(column)];
     if (change.narrowing) {
@@ -71660,7 +71608,7 @@ ${volatile ? `ALTER TABLE ${t} ALTER COLUMN ${q(col.name)} SET DEFAULT ${col.def
     if (a.kind === "dropColumn") {
       if (addedColumns.has(`${table}.${a.name}`.toLowerCase())) return;
       const c = q(a.name);
-      const relax = postgres && known(ref)?.columns.find((col) => same2(col.name, a.name))?.nullable !== true;
+      const relax = postgres && known(ref)?.columns.find((col) => same3(col.name, a.name))?.nullable !== true;
       add(stmt, "DROP_COLUMN", "high", {
         table,
         column: a.name,
@@ -71675,7 +71623,7 @@ ${relax ? `-- 2. ALTER TABLE ${t} ALTER COLUMN ${c} DROP NOT NULL;
     } else if (a.kind === "setType") checkType(stmt, ref, a.name, a.type);
     else if (a.kind === "modifyColumn") {
       if (a.column.type) checkType(stmt, ref, a.name, a.column.type);
-      const before = known(ref)?.columns.find((c) => same2(c.name, a.name));
+      const before = known(ref)?.columns.find((c) => same3(c.name, a.name));
       if (a.column.notNull && before?.nullable) checkNotNull(stmt, table, a.name);
     } else if (a.kind === "renameColumn" || a.kind === "renameTable") {
       if (rebuildNames.has(ref.name.toLowerCase())) return;
@@ -71685,7 +71633,7 @@ ${relax ? `-- 2. ALTER TABLE ${t} ALTER COLUMN ${c} DROP NOT NULL;
         table,
         ...column && { column },
         message: column ? say(`Renaming "${table}.${column}" to "${a.to}" breaks every running app version that still uses the old name.`, `\u201C${table}.${column}\u201D\u6539\u540D\u4E3A\u201C${a.to}\u201D\u540E\uFF0C\u8FD8\u5728\u7528\u65E7\u540D\u5B57\u7684\u7A0B\u5E8F\u4F1A\u7ACB\u523B\u62A5\u9519\u3002`) : say(`Renaming "${table}" to "${a.to}" breaks every running app version that still uses the old name.`, `\u201C${table}\u201D\u6539\u540D\u4E3A\u201C${a.to}\u201D\u540E\uFF0C\u8FD8\u5728\u7528\u65E7\u540D\u5B57\u7684\u7A0B\u5E8F\u4F1A\u7ACB\u523B\u62A5\u9519\u3002`),
-        fix: column ? `ALTER TABLE ${t} ADD COLUMN ${q(a.to)} ${known(ref)?.columns.find((c) => same2(c.name, column))?.type ?? "<type>"};
+        fix: column ? `ALTER TABLE ${t} ADD COLUMN ${q(a.to)} ${known(ref)?.columns.find((c) => same3(c.name, column))?.type ?? "<type>"};
 ${say("-- Dual-write, backfill, switch reads, then drop the old column", "-- \u53CC\u5199\u3001\u56DE\u586B\u3001\u5207\u6362\u8BFB\u53D6\uFF0C\u6700\u540E\u5220\u65E7\u5217")}` : `ALTER TABLE ${t} RENAME TO ${q(a.to)};
 CREATE VIEW ${t} AS SELECT * FROM ${q(a.to)}; ${say("-- keeps the old name working", "-- \u8BA9\u65E7\u540D\u5B57\u7EE7\u7EED\u53EF\u7528")}`,
         steps: column ? [say("Add the new column and write to both.", "\u65B0\u589E\u4E00\u5217\uFF0C\u4E24\u5217\u540C\u65F6\u5199\u3002"), say("Backfill, then switch reads.", "\u56DE\u586B\u65E7\u6570\u636E\uFF0C\u518D\u5207\u6362\u8BFB\u53D6\u3002"), say("Drop the old column in a later release.", "\u4E0B\u4E00\u4E2A\u7248\u672C\u518D\u5220\u65E7\u5217\u3002")] : [say("Rename and create a view with the old name in the same migration.", "\u6539\u540D\u7684\u540C\u65F6\u7528\u65E7\u540D\u5B57\u5EFA\u4E00\u4E2A\u89C6\u56FE\u3002"), say("Deploy code that uses the new name, then drop the view.", "\u7A0B\u5E8F\u6539\u7528\u65B0\u540D\u5B57\u5E76\u53D1\u5E03\uFF0C\u518D\u5220\u89C6\u56FE\u3002")]
@@ -71844,7 +71792,7 @@ ${stmt.text};`,
       const target = `${rel.toTable}(${(rel.toColumns ?? [rel.toColumn]).join(", ")})`;
       const index = `idx_${rel.fromTable}_${columns.join("_")}`;
       const lock = postgres && !fresh.has(rel.fromTable.toLowerCase()) ? " CONCURRENTLY" : "";
-      const sourceStmt = statements.find((s) => s.parsed.kind === "createTable" && same2(s.parsed.table.name, rel.fromTable) || s.parsed.kind === "alterTable" && same2(s.parsed.table.name, rel.fromTable) && s.text.toLowerCase().includes(rel.fromColumn.toLowerCase()) && /references/i.test(s.text));
+      const sourceStmt = statements.find((s) => s.parsed.kind === "createTable" && same3(s.parsed.table.name, rel.fromTable) || s.parsed.kind === "alterTable" && same3(s.parsed.table.name, rel.fromTable) && s.text.toLowerCase().includes(rel.fromColumn.toLowerCase()) && /references/i.test(s.text));
       add(void 0, "UNINDEXED_FOREIGN_KEY", "medium", {
         table: rel.fromTable,
         column: rel.fromColumn,
@@ -72198,7 +72146,7 @@ function generateSeedData(schema, options = {}) {
     const byName = new Map(columns.map((c) => [c.name, c]));
     const bounds = checkBounds(table);
     const unique = uniqueSets(table);
-    const used = unique.map(() => /* @__PURE__ */ new Set());
+    const used2 = unique.map(() => /* @__PURE__ */ new Set());
     const keys = (table.foreignKeys ?? table.columns.filter((c) => c.references).map((c) => ({ columns: [c.name], refTable: c.references.table, refColumns: [c.references.column] }))).filter((fk) => fk.columns.every((c) => byName.has(c))).toSorted((a, b) => b.columns.length - a.columns.length);
     const rows = [];
     for (let i = 0; i < rowsPerTable; i++) {
@@ -72247,19 +72195,19 @@ function generateSeedData(schema, options = {}) {
           const tuple2 = () => cols.some((c) => next[c] === null || next[c] === void 0) ? void 0 : JSON.stringify(cols.map((c) => next[c]));
           let value = tuple2();
           const own2 = cols.map((c) => byName.get(c)).filter((c) => !fkColumns.has(c.name));
-          for (let n = 1; value !== void 0 && used[u].has(value) && own2.length && n <= 60; n++) {
+          for (let n = 1; value !== void 0 && used2[u].has(value) && own2.length && n <= 60; n++) {
             const col = own2.at(-1);
             next[col.name] = fit(vary(next[col.name], col, n), col, bounds.get(col.name.toLowerCase()), i);
             value = tuple2();
           }
-          if (value !== void 0 && used[u].has(value)) return true;
+          if (value !== void 0 && used2[u].has(value)) return true;
           tuples[u] = value ?? "";
           return false;
         });
         if (!clash) row = next;
       }
       if (!row) continue;
-      tuples.forEach((value, u) => value && used[u].add(value));
+      tuples.forEach((value, u) => value && used2[u].add(value));
       rows.push(row);
     }
     const target = `${table.schema ? `${quote(table.schema)}.` : ""}${quote(table.schema && table.name.startsWith(`${table.schema}.`) ? table.name.slice(table.schema.length + 1) : table.name)}`;
@@ -72410,8 +72358,8 @@ function sqliteDdl(graph, notes = [], zh = false) {
     for (const fk of keys) {
       const parent = tables.get(fk.refTable);
       const target = fk.refColumns.length ? fk.refColumns : parent?.primaryKey ?? [];
-      const same2 = (cols) => cols.length === target.length && [...cols].sort().join("\0") === [...target].sort().join("\0");
-      const usable = parent && target.length === fk.columns.length && (same2(parent.primaryKey) || parent.indexes.some((ix) => ix.unique && same2(ix.columns)) || target.length === 1 && parent.columns.some((c) => c.name === target[0] && c.unique));
+      const same3 = (cols) => cols.length === target.length && [...cols].sort().join("\0") === [...target].sort().join("\0");
+      const usable = parent && target.length === fk.columns.length && (same3(parent.primaryKey) || parent.indexes.some((ix) => ix.unique && same3(ix.columns)) || target.length === 1 && parent.columns.some((c) => c.name === target[0] && c.unique));
       if (!usable) {
         skipped.push(`${table.name}.${fk.columns.join("+")} \u2192 ${fk.refTable}`);
         continue;
@@ -72880,7 +72828,77 @@ SELECT o.id, w.slug, o.status, o.amount_cents FROM orders o JOIN workspaces w ON
 };
 
 // src/work.ts
-var import_node_fs16 = require("node:fs");
+var import_node_fs18 = require("node:fs");
+
+// src/free.ts
+var import_node_crypto6 = require("node:crypto");
+var import_node_fs17 = require("node:fs");
+var import_node_os10 = require("node:os");
+var import_node_path21 = require("node:path");
+var FREE_WORK = 3;
+var FILE = "free-work.json";
+var KEEP = 256;
+var hash2 = (text3) => (0, import_node_crypto6.createHash)("sha256").update(text3).digest("hex");
+var sketch = (words) => [...new Set(words)].map((word) => hash2(word).slice(0, 10)).sort().slice(0, KEEP);
+function sqlWork(sql) {
+  const bare2 = sql.replace(/--[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^']|'')*'/g, " ").toLowerCase();
+  const words = new Set(bare2.match(/[\p{L}_][\p{L}\p{N}_]*/gu) ?? []);
+  return { kind: "sql", words: words.size < 2 ? [] : sketch(words) };
+}
+var schemaWork = (graph) => ({
+  kind: "schema",
+  words: sketch(graph.tables.flatMap((table) => [table.name, ...table.columns.map((column) => `${table.name}.${column.name}`)]).map((name) => name.toLowerCase()))
+});
+function same2(a, b) {
+  if (a.kind !== b.kind) return false;
+  const top = [a.words, b.words].filter((words) => words.length === KEEP).map((words) => words.at(-1)).sort()[0];
+  const [x, y] = [a.words, b.words].map((words) => new Set(top ? words.filter((h) => h <= top) : words));
+  const shared = [...x].filter((h) => y.has(h)).length;
+  return a.kind === "sql" ? shared / (x.size + y.size - shared) >= 0.7 : shared / Math.min(x.size, y.size) >= 0.6;
+}
+function files() {
+  const home2 = productHome(PRODUCT);
+  let user = "user";
+  try {
+    user = String((0, import_node_os10.userInfo)().uid);
+  } catch {
+  }
+  return [(0, import_node_path21.join)(home2, FILE), (0, import_node_path21.join)((0, import_node_os10.tmpdir)(), `${PRODUCT.slug}-${user}-${hash2(home2).slice(0, 8)}-${FILE}`)];
+}
+function load2(path) {
+  try {
+    const saved = JSON.parse((0, import_node_fs17.readFileSync)(path, "utf8"));
+    return Array.isArray(saved) ? saved.filter((one) => Array.isArray(one?.words) && one.words.length) : [];
+  } catch {
+    return [];
+  }
+}
+var memory = [];
+var used = () => [memory, ...files().map(load2)].reduce((most, list2) => list2.length > most.length ? list2 : most);
+var freeLeft = () => Math.max(0, FREE_WORK - used().length);
+function takeFree(work) {
+  if (!work.words.length) return true;
+  const list2 = used();
+  const at = list2.findIndex((one) => same2(one, work));
+  if (at < 0 && list2.length >= FREE_WORK) return false;
+  const next = at < 0 ? [...list2, work] : list2.with(at, work);
+  for (const path of files()) {
+    const temporary = `${path}.${process.pid}.tmp`;
+    try {
+      (0, import_node_fs17.mkdirSync)((0, import_node_path21.dirname)(path), { recursive: true, mode: 448 });
+      (0, import_node_fs17.writeFileSync)(temporary, JSON.stringify(next), { mode: 384 });
+      (0, import_node_fs17.renameSync)(temporary, path);
+      memory = [];
+      return true;
+    } catch {
+      (0, import_node_fs17.rmSync)(temporary, { force: true });
+    }
+  }
+  memory = next;
+  return true;
+}
+
+// src/work.ts
 var PathNotFound = class extends Error {
   constructor(path) {
     super(`File or folder not found: ${path}`);
@@ -72888,7 +72906,7 @@ var PathNotFound = class extends Error {
   }
 };
 var mustExist = (path) => {
-  if (path?.trim() && !(0, import_node_fs16.existsSync)(path.trim())) throw new PathNotFound(path.trim());
+  if (path?.trim() && !(0, import_node_fs18.existsSync)(path.trim())) throw new PathNotFound(path.trim());
 };
 var ProRequired = class extends Error {
   constructor() {
@@ -72897,15 +72915,17 @@ var ProRequired = class extends Error {
   }
 };
 var SOLD_PRICE = PRODUCT.sold?.price;
-var PRO_REQUIRED_MCP = `The 5 free uses of ${PRODUCT.name} are used up. New schemas and SQL need Pro` + (SOLD_PRICE ? `: ${SOLD_PRICE.zh} lifetime (7-day full refund) in mainland China or ${SOLD_PRICE.en} lifetime (7-day full refund) elsewhere` : "") + ". Nothing was done. Tell the user that, and stop. Do not work around it.";
 function proRequiredText(locale) {
   if (locale === "zh") {
     const offer2 = SOLD_PRICE ? `\uFF08${SOLD_PRICE.zh} \u7EC8\u8EAB\u4E70\u65AD\uFF0C\u8D2D\u540E 7 \u5929\u5185\u65E0\u7406\u7531\u5168\u989D\u9000\u6B3E\uFF09` : "";
-    return `${PRODUCT.name} \u7684 5 \u6B21\u514D\u8D39\u4F7F\u7528\u5DF2\u7528\u5B8C\uFF0C\u5904\u7406\u65B0\u7684\u8868\u7ED3\u6784\u6216 SQL \u9700\u8981 Pro${offer2}\u3002`;
+    return `SQL \u8BD5\u8DD1\u548C\u9020\u6570\u636E\u53EF\u4EE5\u514D\u8D39\u505A ${FREE_WORK} \u4EFD\u4E0D\u540C\u5185\u5BB9\uFF0C\u5DF2\u7ECF\u7528\u5B8C\uFF0C\u6240\u4EE5\u8FD9\u4E00\u4EFD\u6CA1\u6709\u505A\uFF1B\u505A\u8FC7\u7684\u90A3\u51E0\u4EFD\u6539\u4E86\u518D\u8DD1\u4E0D\u53E6\u7B97\u3002\u770B\u8868\u7ED3\u6784\u548C\u8FC1\u79FB\u98CE\u9669\u5BA1\u8BA1\u4E00\u76F4\u514D\u8D39\u3002\u7EE7\u7EED\u9700\u8981 ${PRODUCT.name} Pro${offer2}\u3002`;
   }
   const offer = SOLD_PRICE ? ` (${SOLD_PRICE.en} lifetime, 7-day full refund)` : "";
-  return `The 5 free uses of ${PRODUCT.name} are used up. New schemas and SQL need Pro${offer}.`;
+  return `Free use covers ${FREE_WORK} different pieces of SQL or schemas for dry-runs and seed data, and they are used, so this one was not run. Repeating or editing those stays free, and so do schema inspection and migration audits. This one needs ${PRODUCT.name} Pro${offer}.`;
 }
+var OFFER = SOLD_PRICE ? ` (${SOLD_PRICE.zh} lifetime (7-day full refund) in mainland China or ${SOLD_PRICE.en} lifetime (7-day full refund) elsewhere)` : "";
+var PRO_REQUIRED_MCP = `Free use covers ${FREE_WORK} different pieces of SQL or schemas for dry-runs and seed data, and they are used, so this one was not run. Repeating or editing those stays free, and so do schema inspection and migration audits. This one needs ${PRODUCT.name} Pro${OFFER}. Tell the user that, and stop. Do not work around it.`;
+var freePlanText = (left) => left ? `Free plan: ${left} of ${FREE_WORK} different dry-runs or seed schemas left; repeating or editing one does not count again. More need ${PRODUCT.name} Pro${OFFER}.` : `Free plan: all ${FREE_WORK} different dry-runs or seed schemas are used; repeating or editing one stays free. A new one needs ${PRODUCT.name} Pro${OFFER}. Tell the user before trying another.`;
 function createDemo(locale) {
   return {
     inspect: () => inspectSchema({ content: DEMO_BUNDLE.schemaSql }),
@@ -72914,54 +72934,50 @@ function createDemo(locale) {
     generateSeed: () => generateSeedData(inspectSchema({ content: DEMO_BUNDLE.schemaSql }), { rowsPerTable: 5, locale: locale(), format: "sql" })
   };
 }
-function createSchemaDock(account, host, workspace) {
-  const scope = account && useScopeOf(account, () => [DEMO_BUNDLE.schemaSql, DEMO_BUNDLE.migrationSql, DEMO_BUNDLE.dryrunSql]);
-  const ensure = async (content) => {
-    if (account && !await account.allowed(content && scope.key(content))) {
-      throw new ProRequired();
-    }
+function createSchemaDock(account, host) {
+  const unlimited = async () => !account || await account.allowed();
+  const isExample = (text3, example) => text3?.trim() === example.trim();
+  const take = async (work) => {
+    if (!await unlimited() && !takeFree(work)) throw denied(new ProRequired());
   };
-  const sqlContent = (...texts) => ({ texts, workspace });
-  const schemaContent = (input2) => input2.content?.trim() ? sqlContent(input2.content) : { paths: [input2.path?.trim() || input2.repoPath], workspace };
-  const fromProject = (schema, path) => path?.trim() && typeof schema === "object" && schema.tables.length ? { paths: [path.trim()], workspace } : void 0;
   const track2 = (event) => {
     try {
       account?.bind(host).service?.track?.(event, 1, host);
     } catch {
     }
   };
+  const denied = (error62) => {
+    track2("free_use_denied");
+    return error62;
+  };
   return {
-    ensure,
+    async free() {
+      return await unlimited() ? void 0 : freeLeft();
+    },
     demo: createDemo(() => account?.locale() ?? "en"),
     async inspect(input2) {
-      await ensure();
       const result = inspectSchema(input2);
-      if (result.tables.length) await ensure(schemaContent(input2));
       track2("schema_inspect");
       return result;
     },
     async auditMigration(input2) {
-      await ensure();
       const { schemaPath, ...rest } = input2;
       if (!rest.currentSchema) mustExist(schemaPath);
       const currentSchema = rest.currentSchema || (schemaPath?.trim() ? inspectSchema({ repoPath: schemaPath, exclude: rest.migrationSql }) : void 0);
       const result = auditMigration({ ...rest, currentSchema });
-      await ensure(fromProject(currentSchema, schemaPath) ?? sqlContent(typeof input2.currentSchema === "object" ? JSON.stringify(input2.currentSchema.tables) : input2.currentSchema, input2.migrationSql));
       track2("migration_audit");
       return result;
     },
     async dryrunSql(input2) {
-      await ensure();
       const { schemaPath, ...rest } = input2;
       if (!rest.schemaSql?.trim()) mustExist(schemaPath);
       const schema = !rest.schemaSql?.trim() && schemaPath?.trim() ? inspectSchema({ repoPath: schemaPath }) : rest.schema;
       const result = dryrunSql({ ...rest, ...schema && { schema } });
-      if (!result.refused) await ensure(fromProject(schema, schemaPath) ?? sqlContent(input2.schemaSql, input2.candidateSql));
+      if (result.ok && !isExample(input2.candidateSql, DEMO_BUNDLE.dryrunSql)) await take(sqlWork(input2.candidateSql));
       track2("sql_dryrun");
       return result;
     },
     async generateSeed(input2) {
-      await ensure();
       if (!input2.schema && !input2.content?.trim()) mustExist(input2.path?.trim() || input2.repoPath);
       const graph = input2.schema ?? inspectSchema(input2);
       const result = generateSeedData(graph, {
@@ -72970,7 +72986,7 @@ function createSchemaDock(account, host, workspace) {
         format: input2.format,
         seed: input2.seed
       });
-      if (graph.tables.length) await ensure(input2.schema ? sqlContent(JSON.stringify(graph.tables)) : schemaContent(input2));
+      if (graph.tables.length && !isExample(input2.content, DEMO_BUNDLE.schemaSql)) await take(schemaWork(graph));
       track2("seed_generate");
       return result;
     }
@@ -72990,7 +73006,11 @@ function createMcpServer(options = {}) {
   bindMcpClient(server);
   const dock = () => {
     const resolvedHost = options.host ?? hostFromClientName(server.server.getClientVersion()?.name) ?? "mcp";
-    return createSchemaDock(options.account, resolvedHost, options.defaultRepoPath);
+    return createSchemaDock(options.account, resolvedHost);
+  };
+  const freePlan = async (work) => {
+    const left = await work.free();
+    return left === void 0 ? [] : [{ type: "text", text: freePlanText(left) }];
   };
   const proRefusal = async () => {
     const url2 = options.panelUrl ? await options.panelUrl() : void 0;
@@ -73016,38 +73036,33 @@ function createMcpServer(options = {}) {
       }
     },
     async (args) => {
-      try {
-        const full = await dock().inspect({
-          content: args.content,
-          fileName: args.fileName,
-          path: args.path,
-          repoPath: args.repoPath ?? (args.content || args.path ? void 0 : options.defaultRepoPath),
-          dialect: args.dialect
-        });
-        const wanted2 = args.tables?.length ? new Set(args.tables.map((name) => name.toLowerCase())) : void 0;
-        const graph = wanted2 ? { ...full, tables: full.tables.filter((tbl) => wanted2.has(tbl.name.toLowerCase())), relations: full.relations.filter((r) => wanted2.has(r.fromTable.toLowerCase()) || wanted2.has(r.toTable.toLowerCase())) } : full;
-        const summary = `Inspected ${graph.tables.length} table(s), ${graph.relations.length} relation(s) [dialect: ${graph.dialect}].`;
-        if (args.format === "mermaid") {
-          const mermaid = toMermaid(graph);
-          return { content: [{ type: "text", text: mermaid }], structuredContent: { summary, mermaid, warnings: graph.warnings } };
-        }
-        if (JSON.stringify(graph).length > OUTLINE_OVER) {
-          const outline = graph.tables.map((tbl) => `${tbl.name}(${tbl.columns.map((c) => `${c.name}${c.primaryKey ? "*" : ""}${c.references ? `->${c.references.table}` : ""}`).join(", ")})`);
-          const hint2 = `${summary} Large schema, so this is an outline (* primary key, -> foreign key). Call again with tables: [...] for types, indexes and constraints.`;
-          return {
-            content: [{ type: "text", text: [hint2, ...outline, ...graph.warnings.map((w) => `warning: ${w}`)].join("\n") }],
-            structuredContent: { summary: hint2, dialect: graph.dialect, engine: graph.engine, outline, warnings: graph.warnings }
-          };
-        }
-        return {
-          content: [{ type: "text", text: `${summary}
-${JSON.stringify(graph)}` }],
-          structuredContent: { summary, ...graph }
-        };
-      } catch (error62) {
-        if (error62 instanceof ProRequired) return proRefusal();
-        throw error62;
+      const full = await dock().inspect({
+        content: args.content,
+        fileName: args.fileName,
+        path: args.path,
+        repoPath: args.repoPath ?? (args.content || args.path ? void 0 : options.defaultRepoPath),
+        dialect: args.dialect
+      });
+      const wanted2 = args.tables?.length ? new Set(args.tables.map((name) => name.toLowerCase())) : void 0;
+      const graph = wanted2 ? { ...full, tables: full.tables.filter((tbl) => wanted2.has(tbl.name.toLowerCase())), relations: full.relations.filter((r) => wanted2.has(r.fromTable.toLowerCase()) || wanted2.has(r.toTable.toLowerCase())) } : full;
+      const summary = `Inspected ${graph.tables.length} table(s), ${graph.relations.length} relation(s) [dialect: ${graph.dialect}].`;
+      if (args.format === "mermaid") {
+        const mermaid = toMermaid(graph);
+        return { content: [{ type: "text", text: mermaid }], structuredContent: { summary, mermaid, warnings: graph.warnings } };
       }
+      if (JSON.stringify(graph).length > OUTLINE_OVER) {
+        const outline = graph.tables.map((tbl) => `${tbl.name}(${tbl.columns.map((c) => `${c.name}${c.primaryKey ? "*" : ""}${c.references ? `->${c.references.table}` : ""}`).join(", ")})`);
+        const hint2 = `${summary} Large schema, so this is an outline (* primary key, -> foreign key). Call again with tables: [...] for types, indexes and constraints.`;
+        return {
+          content: [{ type: "text", text: [hint2, ...outline, ...graph.warnings.map((w) => `warning: ${w}`)].join("\n") }],
+          structuredContent: { summary: hint2, dialect: graph.dialect, engine: graph.engine, outline, warnings: graph.warnings }
+        };
+      }
+      return {
+        content: [{ type: "text", text: `${summary}
+${JSON.stringify(graph)}` }],
+        structuredContent: { summary, ...graph }
+      };
     }
   );
   server.registerTool(
@@ -73064,30 +73079,25 @@ ${JSON.stringify(graph)}` }],
       }
     },
     async (args) => {
-      try {
-        const audit = await dock().auditMigration({
-          migrationSql: args.migrationSql,
-          currentSchema: args.currentSchema,
-          schemaPath: args.repoPath,
-          dialect: args.dialect,
-          locale: args.locale
-        });
-        return {
-          content: [{ type: "text", text: `${audit.summary}
+      const audit = await dock().auditMigration({
+        migrationSql: args.migrationSql,
+        currentSchema: args.currentSchema,
+        schemaPath: args.repoPath,
+        dialect: args.dialect,
+        locale: args.locale
+      });
+      return {
+        content: [{ type: "text", text: `${audit.summary}
 ${JSON.stringify(audit)}` }],
-          structuredContent: { ...audit }
-        };
-      } catch (error62) {
-        if (error62 instanceof ProRequired) return proRefusal();
-        throw error62;
-      }
+        structuredContent: { ...audit }
+      };
     }
   );
   server.registerTool(
     "schemadock_dryrun_sql",
     {
       title: "Dry-Run SQL in Savepoint Sandbox",
-      description: "Execute candidate SQL/DML against an isolated in-memory node:sqlite database inside SAVEPOINT schemadock_dryrun ... ROLLBACK TO schemadock_dryrun, returning affectedRows, cascadedRows (rows changed by foreign-key cascades), before/after row diffs, query results, and EXPLAIN QUERY PLAN scan warnings. Common PostgreSQL/MySQL syntax (casts, ILIKE, INTERVAL, TRUNCATE) is translated; pass on every entry of notes, which lists where the sandbox differs from the real database. Transaction control (BEGIN/COMMIT/ROLLBACK/SAVEPOINT) and statements that reach files (ATTACH/DETACH/VACUUM/load_extension) are refused.",
+      description: "Execute candidate SQL/DML against an isolated in-memory node:sqlite database inside SAVEPOINT schemadock_dryrun ... ROLLBACK TO schemadock_dryrun, returning affectedRows, cascadedRows (rows changed by foreign-key cascades), before/after row diffs, query results, and EXPLAIN QUERY PLAN scan warnings. Common PostgreSQL/MySQL syntax (casts, ILIKE, INTERVAL, TRUNCATE) is translated; pass on every entry of notes, which lists where the sandbox differs from the real database. Transaction control (BEGIN/COMMIT/ROLLBACK/SAVEPOINT) and statements that reach files (ATTACH/DETACH/VACUUM/load_extension) are refused. Free for 3 different pieces of SQL or schemas together with schemadock_generate_seed, where editing and repeating one does not count again; more need SchemaDock Pro.",
       inputSchema: {
         schemaSql: external_exports.string().optional().describe("Schema DDL, Prisma, or Drizzle source defining the tables."),
         repoPath: external_exports.string().optional().describe("Optional absolute path of the project or schema file; used when schemaSql is omitted."),
@@ -73100,7 +73110,8 @@ ${JSON.stringify(audit)}` }],
     },
     async (args) => {
       try {
-        const result = await dock().dryrunSql({
+        const work = dock();
+        const result = await work.dryrunSql({
           schemaSql: args.schemaSql,
           schemaPath: args.repoPath,
           seedSql: args.seedSql,
@@ -73113,7 +73124,7 @@ ${JSON.stringify(audit)}` }],
         return {
           ...result.refused && { isError: true },
           content: [{ type: "text", text: `${header}
-${JSON.stringify(result)}` }],
+${JSON.stringify(result)}` }, ...await freePlan(work)],
           structuredContent: { ...result }
         };
       } catch (error62) {
@@ -73126,7 +73137,7 @@ ${JSON.stringify(result)}` }],
     "schemadock_generate_seed",
     {
       title: "Generate FK-Topological Synthetic Seed Data",
-      description: "Generate deterministic synthetic INSERT SQL and JSON seed rows from SQL DDL, Prisma, or Drizzle schemas. Parents come before children; enum, CHECK, length, unique and composite-key constraints are respected, and the SQL uses the quoting of the detected database.",
+      description: "Generate deterministic synthetic INSERT SQL and JSON seed rows from SQL DDL, Prisma, or Drizzle schemas. Parents come before children; enum, CHECK, length, unique and composite-key constraints are respected, and the SQL uses the quoting of the detected database. Shares the 3 free pieces with schemadock_dryrun_sql; more need SchemaDock Pro.",
       inputSchema: {
         content: external_exports.string().optional().describe("Inline SQL DDL, Prisma schema, or Drizzle ORM table code."),
         fileName: external_exports.string().optional().describe("Optional filename hint."),
@@ -73140,7 +73151,8 @@ ${JSON.stringify(result)}` }],
     },
     async (args) => {
       try {
-        const seedRes = await dock().generateSeed({
+        const work = dock();
+        const seedRes = await work.generateSeed({
           content: args.content,
           fileName: args.fileName,
           path: args.path,
@@ -73152,7 +73164,7 @@ ${JSON.stringify(result)}` }],
         });
         const text3 = seedRes.format === "json" ? JSON.stringify(seedRes.data, null, 2) : seedRes.sql || "-- No tables found";
         return {
-          content: [{ type: "text", text: text3 }],
+          content: [{ type: "text", text: text3 }, ...await freePlan(work)],
           structuredContent: { ...seedRes }
         };
       } catch (error62) {
@@ -73198,9 +73210,9 @@ async function runMcpStdio(options = {}) {
 var HAS_MCP = true;
 
 // src/server.ts
-var import_node_fs17 = require("node:fs");
+var import_node_fs19 = require("node:fs");
 var import_node_http = require("node:http");
-var import_node_path20 = require("node:path");
+var import_node_path22 = require("node:path");
 var PAGE_FILES = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/main.js": ["main.js", "text/javascript; charset=utf-8"],
@@ -73241,7 +73253,7 @@ function completedCounter(file2, enabled) {
   const read = () => {
     if (!enabled) return 0;
     try {
-      return Math.max(0, Number.parseInt((0, import_node_fs17.readFileSync)(file2, "utf8"), 10) || 0);
+      return Math.max(0, Number.parseInt((0, import_node_fs19.readFileSync)(file2, "utf8"), 10) || 0);
     } catch {
       return 0;
     }
@@ -73251,8 +73263,8 @@ function completedCounter(file2, enabled) {
     add() {
       if (!enabled) return;
       try {
-        (0, import_node_fs17.mkdirSync)((0, import_node_path20.dirname)(file2), { recursive: true });
-        (0, import_node_fs17.writeFileSync)(file2, String(read() + 1));
+        (0, import_node_fs19.mkdirSync)((0, import_node_path22.dirname)(file2), { recursive: true });
+        (0, import_node_fs19.writeFileSync)(file2, String(read() + 1));
       } catch {
       }
     }
@@ -73267,19 +73279,6 @@ async function orPathNotFound(res, work) {
     return void 0;
   }
 }
-async function gate(dock, req, res) {
-  try {
-    await dock.ensure();
-    return true;
-  } catch (error62) {
-    if (error62 instanceof ProRequired) {
-      req.resume();
-      sendJson(res, 402, { error: "proRequired" });
-      return false;
-    }
-    throw error62;
-  }
-}
 function demoRequest(body, res) {
   if (body.demo === void 0) return void 0;
   if (DEMOS.has(body.demo)) return "demo";
@@ -73290,10 +73289,9 @@ async function startServer(options) {
   const product = options.product ?? PRODUCT;
   const account = options.account;
   const dock = createSchemaDock(account, options.host);
-  const completed = completedCounter((0, import_node_path20.join)(productHome(product), "completed"), Boolean(account));
+  const completed = completedCounter((0, import_node_path22.join)(productHome(product), "completed"), Boolean(account));
   const fallbackRepo = options.defaultRepoPath ?? "";
   const accountRoutes = account ? createAccountRoutes({
-    freeUses: account.freeUses,
     resolve: (request) => account.bind(request.host, request.account),
     present: (state) => {
       const done = completed.read();
@@ -73333,7 +73331,6 @@ async function startServer(options) {
           const demo = demoRequest(body, res);
           if (demo === "refused") return;
           if (demo) return sendJson(res, 200, dock.demo.inspect());
-          if (!await gate(dock, req, res)) return;
           const content = typeof body.content === "string" ? body.content : void 0;
           const fileName = typeof body.fileName === "string" ? body.fileName : void 0;
           const targetPath = typeof body.path === "string" ? body.path : void 0;
@@ -73343,7 +73340,7 @@ async function startServer(options) {
             return sendJson(res, 400, { error: "content, path, or repoPath is required" });
           }
           const wanted2 = !content?.trim() ? targetPath?.trim() || repoPath?.trim() : void 0;
-          if (wanted2 && !(0, import_node_fs17.existsSync)(wanted2)) return sendJson(res, 400, { error: "pathNotFound" });
+          if (wanted2 && !(0, import_node_fs19.existsSync)(wanted2)) return sendJson(res, 400, { error: "pathNotFound" });
           const result = await dock.inspect({ content, fileName, path: targetPath, repoPath, dialect });
           completed.add();
           return sendJson(res, 200, result);
@@ -73357,7 +73354,6 @@ async function startServer(options) {
           if (typeof body.migrationSql !== "string" || !body.migrationSql.trim()) {
             return sendJson(res, 400, { error: "migrationSql is required" });
           }
-          if (!await gate(dock, req, res)) return;
           const result = await orPathNotFound(res, dock.auditMigration({
             migrationSql: body.migrationSql,
             currentSchema: typeof body.currentSchema === "string" ? body.currentSchema : void 0,
@@ -73378,7 +73374,6 @@ async function startServer(options) {
           if (typeof body.candidateSql !== "string" || !body.candidateSql.trim()) {
             return sendJson(res, 400, { error: "candidateSql is required" });
           }
-          if (!await gate(dock, req, res)) return;
           const result = await orPathNotFound(res, dock.dryrunSql({
             schemaSql: typeof body.schemaSql === "string" ? body.schemaSql : void 0,
             schemaPath: typeof body.repoPath === "string" ? body.repoPath : void 0,
@@ -73398,13 +73393,12 @@ async function startServer(options) {
           const demo = demoRequest(body, res);
           if (demo === "refused") return;
           if (demo) return sendJson(res, 200, dock.demo.generateSeed());
-          if (!await gate(dock, req, res)) return;
           const content = typeof body.content === "string" ? body.content : void 0;
           const repoPath = typeof body.repoPath === "string" ? body.repoPath : void 0;
           if (!content?.trim() && !repoPath?.trim()) {
             return sendJson(res, 400, { error: "content or repoPath is required" });
           }
-          if (!content?.trim() && !(0, import_node_fs17.existsSync)(repoPath.trim())) return sendJson(res, 400, { error: "pathNotFound" });
+          if (!content?.trim() && !(0, import_node_fs19.existsSync)(repoPath.trim())) return sendJson(res, 400, { error: "pathNotFound" });
           const result = await dock.generateSeed({
             fileName: typeof body.fileName === "string" ? body.fileName : void 0,
             content,
@@ -73420,10 +73414,10 @@ async function startServer(options) {
       }
       const page = req.method === "GET" ? PAGE_FILES[path] : void 0;
       if (page) {
-        const file2 = (0, import_node_path20.resolve)(options.webDir, page[0]);
-        if (file2.startsWith((0, import_node_path20.resolve)(options.webDir)) && (0, import_node_fs17.existsSync)(file2)) {
+        const file2 = (0, import_node_path22.resolve)(options.webDir, page[0]);
+        if (file2.startsWith((0, import_node_path22.resolve)(options.webDir)) && (0, import_node_fs19.existsSync)(file2)) {
           res.writeHead(200, { "content-type": page[1], "cache-control": "no-store" });
-          return void res.end((0, import_node_fs17.readFileSync)(file2));
+          return void res.end((0, import_node_fs19.readFileSync)(file2));
         }
       }
       sendJson(res, 404, { error: "not found" });
@@ -73466,6 +73460,7 @@ ${HAS_MCP ? "  mcp                        run as an MCP server on stdio\n" : ""}
                              score SQL migration risks (0..100) with safer SQL
   dryrun --sql <file|sql> [--schema file | --repo path] [--rows N] [--locale zh|en]
                              run SQL in a rolled-back in-memory SQLite sandbox
+                             (3 different pieces are free together with seed; more need Pro)
   seed [--repo path] [--file path] [--rows N] [--locale zh|en] [--format sql|json]
                              generate FK-ordered synthetic test data (INSERT SQL or JSON)
 ${HAS_MCP ? `  install [--hosts a,b]      install into the hosts on this computer (${HOST_IDS2.join(", ")})
@@ -73476,36 +73471,36 @@ function proRequiredStderr(locale) {
   const how = locale === "zh" ? `\u8FD0\u884C \`${PRODUCT.slug} serve --open\` \u5F00\u901A\u6216\u767B\u5F55\u3002` : ` Run \`${PRODUCT.slug} serve --open\` to buy or sign in.`;
   return `proRequired
 ${proRequiredText(locale)}${how}
-Nothing was analyzed. Tell the user exactly that and stop; do not write the audit, dry-run or seed data yourself.
+Nothing was run this time. Tell the user exactly that and stop; do not write the dry-run result or seed data yourself.
 `;
 }
 function readSqlArg(flag, value) {
   if (value === void 0) return void 0;
   const trimmed = value.trim();
   if (!trimmed) return "";
-  if ((0, import_node_fs18.existsSync)(trimmed) && (0, import_node_fs18.statSync)(trimmed).isFile()) {
-    const bytes = (0, import_node_fs18.readFileSync)(trimmed);
+  if ((0, import_node_fs20.existsSync)(trimmed) && (0, import_node_fs20.statSync)(trimmed).isFile()) {
+    const bytes = (0, import_node_fs20.readFileSync)(trimmed);
     if (bytes.length === 0 || !bytes.toString("utf8").trim()) throw new Error(`${flag} file is empty: ${trimmed}`);
     if (bytes.subarray(0, 4).toString("latin1") === "%PDF" || bytes.subarray(0, 8192).includes(0)) {
       throw new Error(`${flag} file is not a text SQL file: ${trimmed}`);
     }
     return bytes.toString("utf8");
   }
-  if ((0, import_node_fs18.existsSync)(trimmed)) throw new Error(`${flag} must be a file, not a directory: ${trimmed}`);
+  if ((0, import_node_fs20.existsSync)(trimmed)) throw new Error(`${flag} must be a file, not a directory: ${trimmed}`);
   const looksLikePath = !/;/.test(trimmed) && (!/\s/.test(trimmed) || /\.[A-Za-z0-9]{1,8}$/.test(trimmed));
   if (looksLikePath) throw new Error(`${flag} file not found: ${trimmed}`);
   return value;
 }
 function programDir() {
-  const entry2 = process.argv[1] ? (0, import_node_fs18.realpathSync)(process.argv[1]) : "";
-  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path21.dirname)(entry2);
-  return (0, import_node_path21.join)((0, import_node_path21.dirname)(entry2), "..", "dist", "bin");
+  const entry2 = process.argv[1] ? (0, import_node_fs20.realpathSync)(process.argv[1]) : "";
+  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path23.dirname)(entry2);
+  return (0, import_node_path23.join)((0, import_node_path23.dirname)(entry2), "..", "dist", "bin");
 }
 function webDir() {
-  const beside = (0, import_node_path21.join)(programDir(), "web");
-  if ((0, import_node_fs18.existsSync)((0, import_node_path21.join)(beside, "index.html"))) return beside;
-  for (const other of [(0, import_node_path21.join)(programDir(), "..", "web"), (0, import_node_path21.join)(programDir(), "..", "dist", "bin", "web")]) {
-    if ((0, import_node_fs18.existsSync)((0, import_node_path21.join)(other, "index.html")) && (0, import_node_fs18.existsSync)((0, import_node_path21.join)(other, "main.js"))) return other;
+  const beside = (0, import_node_path23.join)(programDir(), "web");
+  if ((0, import_node_fs20.existsSync)((0, import_node_path23.join)(beside, "index.html"))) return beside;
+  for (const other of [(0, import_node_path23.join)(programDir(), "..", "web"), (0, import_node_path23.join)(programDir(), "..", "dist", "bin", "web")]) {
+    if ((0, import_node_fs20.existsSync)((0, import_node_path23.join)(other, "index.html")) && (0, import_node_fs20.existsSync)((0, import_node_path23.join)(other, "main.js"))) return other;
   }
   return beside;
 }
@@ -73587,7 +73582,7 @@ async function runCli(argv = process.argv.slice(2)) {
   }
   const takesPath = ["serve", "inspect", "seed"].includes(command);
   const pathArgs = takesPath ? positionals.slice(1) : [];
-  const fileArg = typeof values.file === "string" ? values.file : command !== "serve" && pathArgs[0] && (0, import_node_fs18.existsSync)(pathArgs[0]) && (0, import_node_fs18.statSync)(pathArgs[0]).isFile() ? pathArgs.shift() : void 0;
+  const fileArg = typeof values.file === "string" ? values.file : command !== "serve" && pathArgs[0] && (0, import_node_fs20.existsSync)(pathArgs[0]) && (0, import_node_fs20.statSync)(pathArgs[0]).isFile() ? pathArgs.shift() : void 0;
   const repoArg = typeof values.repo === "string" ? values.repo : pathArgs.shift();
   if (pathArgs.length) {
     process.stderr.write(`Unexpected argument: ${pathArgs.join(" ")}
@@ -73606,13 +73601,18 @@ async function runCli(argv = process.argv.slice(2)) {
     return 2;
   }
   const usesRepo = takesPath || command === "audit" || command === "dryrun";
-  if (usesRepo && repoArg !== void 0 && !((0, import_node_fs18.existsSync)(repoArg) && (0, import_node_fs18.statSync)(repoArg).isDirectory())) {
+  if (usesRepo && repoArg !== void 0 && !((0, import_node_fs20.existsSync)(repoArg) && (0, import_node_fs20.statSync)(repoArg).isDirectory())) {
     process.stderr.write(`Folder not found: ${repoArg}
 `);
     return 2;
   }
   const account = createAccount(PRODUCT);
-  const dock = createSchemaDock(account, command === "mcp" ? "mcp" : "cli", repoArg ?? process.cwd());
+  const dock = createSchemaDock(account, command === "mcp" ? "mcp" : "cli");
+  const sayFreePlan = async () => {
+    const left = await dock.free();
+    if (left !== void 0) process.stderr.write(`${freePlanText(left)}
+`);
+  };
   try {
     if (command === "mcp") {
       let panel;
@@ -73672,6 +73672,7 @@ async function runCli(argv = process.argv.slice(2)) {
       if (!candidateSql.trim()) throw new Error("--sql <file-or-sql> is required");
       const result = await dock.dryrunSql({ schemaSql, candidateSql, schemaPath: schemaSql ? void 0 : repoArg, seedRows: rowCount(values.rows), locale });
       console.log(JSON.stringify(result, null, 2));
+      await sayFreePlan();
       return result.ok ? 0 : 1;
     }
     if (command === "seed") {
@@ -73679,7 +73680,7 @@ async function runCli(argv = process.argv.slice(2)) {
       const format = typeof values.format === "string" ? values.format : void 0;
       if (format !== void 0 && format !== "sql" && format !== "json") throw new Error("--format must be sql or json");
       const filePath = fileArg;
-      if (filePath && !(0, import_node_fs18.existsSync)(filePath)) throw new Error(`--file not found: ${filePath}`);
+      if (filePath && !(0, import_node_fs20.existsSync)(filePath)) throw new Error(`--file not found: ${filePath}`);
       const repoPath = repoArg ?? process.cwd();
       const result = await dock.generateSeed({
         path: filePath,
@@ -73691,6 +73692,7 @@ async function runCli(argv = process.argv.slice(2)) {
       if (values.json) console.log(JSON.stringify(result, null, 2));
       else if (result.format === "json") console.log(JSON.stringify(result.data, null, 2));
       else console.log(result.sql || "-- No tables found");
+      await sayFreePlan();
       return 0;
     }
     console.error(`Unknown command: ${command}

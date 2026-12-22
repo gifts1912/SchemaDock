@@ -102,9 +102,9 @@ Optional environment variables:
 ## Pricing & Privacy
 
 - **100% Local**: Zero remote database credentials, zero cloud telemetry on schemas or SQL, zero native C++ addons.
-- **Free for your first 5 schemas**: no sign-in needed. Inspecting, auditing, dry-running and seeding the same schema or project within two hours are one use. The built-in example in the Studio never counts and stays free.
-- **Pro**: once the free uses are used up, SchemaDock's tools (`inspect`, `audit`, `dryrun`, `seed`, the MCP tools and the Studio actions) need Pro for new schemas and SQL. ¥19.9 one-time lifetime in mainland China (WeChat Pay; the payment code is shown at once and Pro unlocks on payment) or $5 one-time lifetime elsewhere (card), both with a 7-day full refund. Earlier purchases remain valid forever.
-  - `install`, `version`, `--help` and opening the Studio need no account and never count. When the free uses are used up a command exits with code `2` and prints `proRequired` plus how to get Pro; nothing is given for new content.
+- **Free, no sign-in needed**: inspecting schemas, ER diagrams and migration audits, without a limit. SQL dry-runs and seed data are free for 3 different pieces of SQL or schemas in total; editing and repeating one does not count again. The built-in example in the Studio is always free.
+- **Pro**: more SQL dry-runs and seed data, from the 4th different piece on. ¥19.9 one-time lifetime in mainland China (WeChat Pay; the payment code is shown at once and Pro unlocks on payment) or $5 one-time lifetime elsewhere (card), both with a 7-day full refund. Earlier purchases remain valid forever.
+  - `install`, `version`, `--help` and opening the Studio need no account. When `dryrun` or `seed` needs Pro, the command exits with code `2` and prints `proRequired` plus how to get Pro; nothing is run for that piece.
   - Pricing follows the edition: the China edition shows Chinese and ¥19.9 one-time lifetime, the international edition English and $5 one-time lifetime. The edition is picked from your computer's time zone and language; set `SCHEMADOCK_LOCALE=zh` or `en` to choose.
 
 ## Links
