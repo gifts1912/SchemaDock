@@ -3,7 +3,7 @@
   "name": "com.zhiyuanv/schemadock",
   "title": "ER Diagram & SQL Migration Risk · SchemaDock",
   "description": "ER diagram and SQL migration risk check for SQL, Prisma and Drizzle, with a SQL sandbox dry run.",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "websiteUrl": "https://zhiyuanv.com/schemadock.html",
   "icons": [
     {
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "schemadock-mcp",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "transport": {
         "type": "stdio"
       },
