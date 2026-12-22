@@ -21054,7 +21054,8 @@ function createServiceContext(kit, storage2, getOrigin, options) {
           --ctx.ownWrites;
         }
       },
-      ...storage2.stamp && { stamp: () => storage2.stamp() }
+      ...storage2.stamp && { stamp: () => storage2.stamp() },
+      ...storage2.temporary && { temporary: () => storage2.temporary() }
     },
     getOrigin,
     loginOnly: options.loginOnly,
@@ -21598,23 +21599,108 @@ async function localInstallId(kit) {
   const value = (await atomicCreateIfMissing(path, generated)).trim();
   return /^[A-Za-z0-9_:-]{8,64}$/.test(value) ? value : void 0;
 }
+var shortHash = (text3) => (0, import_node_crypto2.createHash)("sha256").update(text3).digest("hex").slice(0, 12);
+function sessionFallbackDir(kit, path) {
+  let user = "user";
+  try {
+    user = String(process.getuid?.() ?? (0, import_node_os4.userInfo)().username).replace(/[^\w.-]/g, "_") || user;
+  } catch {
+  }
+  return (0, import_node_path13.join)((0, import_node_os4.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-session-${user}-${shortHash(path)}`);
+}
+async function isPrivate(target, kind) {
+  const found = await (0, import_promises2.lstat)(target).catch(() => void 0);
+  if (!found || !(kind === "directory" ? found.isDirectory() : found.isFile()))
+    return false;
+  return !process.getuid || found.uid === process.getuid() && (found.mode & 63) === 0;
+}
+async function replaceFile(path, content) {
+  const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
+  try {
+    await (0, import_promises2.writeFile)(temporary, content, { mode: 384, flag: "wx" });
+    await (0, import_promises2.rename)(temporary, path).catch(async (error62) => {
+      if (process.platform !== "win32")
+        throw error62;
+      await new Promise((resolve6) => setTimeout(resolve6, 50));
+      await (0, import_promises2.rename)(temporary, path);
+    });
+  } finally {
+    await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
+    });
+  }
+}
+var tokenOf = (text3) => {
+  try {
+    return JSON.parse(text3 || "{}").token;
+  } catch {
+    return void 0;
+  }
+};
 function fileSessionStorage(kit, path = (0, import_node_path13.join)(home(kit), "billing-session")) {
+  const fallbackDir = sessionFallbackDir(kit, path);
+  const fallback = (0, import_node_path13.join)(fallbackDir, "billing-session");
+  const readText = (file2) => (0, import_promises2.readFile)(file2, "utf8").then((s) => s.trim(), () => void 0);
+  let temporary = false;
+  async function latest() {
+    const memory2 = kit.sessionMemory.get(path);
+    const main = await (0, import_promises2.stat)(path).catch(() => void 0);
+    const spare = await isPrivate(fallbackDir, "directory") && await isPrivate(fallback, "file") ? await (0, import_promises2.stat)(fallback).catch(() => void 0) : void 0;
+    const mainAt = main?.mtimeMs ?? -1;
+    const spareAt = spare?.mtimeMs ?? -1;
+    if (memory2 && memory2.at >= Math.max(mainAt, spareAt))
+      return { value: memory2.value, temporary: true };
+    if (spare && spareAt >= mainAt)
+      return { value: await readText(fallback) || void 0, temporary: true };
+    return { value: await readText(path) || void 0, temporary: false };
+  }
+  async function unsaved(value, elsewhere) {
+    const token = tokenOf(value);
+    return elsewhere && token !== void 0 && token !== tokenOf(await readText(path));
+  }
   return {
-    read: () => (0, import_promises2.readFile)(path, "utf8").then((s) => s.trim() || void 0, () => void 0),
+    async read() {
+      const found = await latest();
+      temporary = await unsaved(found.value, found.temporary);
+      return found.value;
+    },
     // Every write renames a new file into place, so the inode changes even when time and size do not.
-    stamp: () => (0, import_promises2.stat)(path).then((s) => `${s.ino}:${s.mtimeMs}:${s.size}`, () => void 0),
+    async stamp() {
+      const of = (file2) => (0, import_promises2.stat)(file2).then((s) => `${s.ino}:${s.mtimeMs}:${s.size}`, () => "");
+      const memory2 = kit.sessionMemory.get(path);
+      const parts = [await of(path), await of(fallback), memory2 ? `${memory2.at}:${memory2.count}` : ""];
+      return parts.some(Boolean) ? parts.join("|") : void 0;
+    },
     async write(token) {
-      if (!token)
-        return (0, import_promises2.rm)(path, { force: true });
-      await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
-      const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
       try {
-        await (0, import_promises2.writeFile)(temporary, token, { mode: 384, flag: "wx" });
-        await (0, import_promises2.rename)(temporary, path);
-      } finally {
-        await (0, import_promises2.rm)(temporary, { force: true });
+        if (token) {
+          await (0, import_promises2.mkdir)((0, import_node_path13.dirname)(path), { recursive: true, mode: 448 });
+          await replaceFile(path, token);
+        } else {
+          await (0, import_promises2.rm)(path, { force: true });
+        }
+        kit.sessionMemory.delete(path);
+        temporary = false;
+        await (0, import_promises2.rm)(fallbackDir, { recursive: true, force: true }).catch(() => {
+        });
+        return;
+      } catch {
       }
-    }
+      temporary = await unsaved(token, true);
+      try {
+        await (0, import_promises2.mkdir)(fallbackDir, { mode: 448 }).catch((error62) => {
+          if (error62.code !== "EEXIST")
+            throw error62;
+        });
+        if (!await isPrivate(fallbackDir, "directory"))
+          throw new Error("The fallback directory is not ours.");
+        await replaceFile(fallback, token ?? "");
+        kit.sessionMemory.delete(path);
+      } catch {
+        const count = (kit.sessionMemory.get(path)?.count ?? 0) + 1;
+        kit.sessionMemory.set(path, { value: token, at: Date.now(), count });
+      }
+    },
+    temporary: () => temporary
   };
 }
 var UNWRITABLE = /* @__PURE__ */ new Set(["EACCES", "EPERM", "EROFS", "ENOTDIR", "ENOENT"]);
@@ -22397,7 +22483,10 @@ var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
   "expired_nudge_shown",
   "md_seen",
   "onboarding_dismiss",
-  "skill_load"
+  "skill_load",
+  "entry_milestone_view",
+  "tools_register_fail",
+  "service_start_fail"
 ]);
 function inferNodeHost(kit) {
   const forced = process.env[env(kit, "HOST")];
@@ -22713,8 +22802,9 @@ function update(ctx, pro, connected = false, account, signInAgain = false) {
   const subscription = pro ? ctx.subscription : void 0;
   const refundEligibleUntil = pro && !subscription?.renews ? ctx.refundEligibleUntil : void 0;
   const needsEmailLink = connected && !signInAgain && ctx.needsEmailLink === true;
+  const signInNotKept = connected && ctx.storage.temporary?.() === true;
   const pricing = ctx.pricing;
-  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.newVersion) === JSON.stringify(ctx.newVersion) && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
+  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && Boolean(ctx.current.signInNotKept) === signInNotKept && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.newVersion) === JSON.stringify(ctx.newVersion) && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
     return;
   ctx.current = {
     pro: effectivePro,
@@ -22723,6 +22813,7 @@ function update(ctx, pro, connected = false, account, signInAgain = false) {
     ...cleanAccount && { account: cleanAccount },
     ...needsEmailLink && { needsEmailLink: true },
     ...signInAgain && { signInAgain: true },
+    ...signInNotKept && { signInNotKept: true },
     ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
     ...refundEligibleUntil !== void 0 && { refundEligibleUntil },
     ...pricing && { pricing },
@@ -23648,7 +23739,8 @@ function createLicenseKit(config3) {
   const kit = {
     config: { localeHeader: "x-yunfan-locale", pendingTokenHeaders: ["x-yunfan-pending-token"], ...config3 },
     review: config3.review,
-    cachedOsLocale: void 0
+    cachedOsLocale: void 0,
+    sessionMemory: /* @__PURE__ */ new Map()
   };
   const live = /* @__PURE__ */ new Set();
   const asked = (ctx) => {
@@ -23848,6 +23940,7 @@ function stateFields(state) {
     ...freeQuota && { freeQuota },
     ...typeof state.lastSignIn === "string" && { lastSignIn: state.lastSignIn },
     ...state.signInAgain === true && { signInAgain: true },
+    ...state.signInNotKept === true && { signInNotKept: true },
     ...typeof state.expiresAt === "number" && Number.isFinite(state.expiresAt) && { expiresAt: state.expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } },
     ...typeof state.refundEligibleUntil === "number" && Number.isFinite(state.refundEligibleUntil) && { refundEligibleUntil: state.refundEligibleUntil },
     ...pricing && { pricing },
@@ -24362,7 +24455,7 @@ var import_node_path17 = require("node:path");
 // package.json
 var package_default = {
   name: "schemadock",
-  version: "0.1.13",
+  version: "0.1.14",
   private: true,
   type: "module",
   description: "Local Database GUI, ER Diagram, Migration Risk Shield & SQLite Savepoint Dry-Run Sandbox for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
@@ -65730,12 +65823,12 @@ var StatementParser = class extends ExpressionParser {
     const isContextual = !this.state.containsEsc && tokenIsIdentifier(this.state.type);
     const key = this.parseClassElementName(member);
     const maybeContextualKw = isContextual ? key.name : null;
-    const isPrivate = this.isPrivateName(key);
+    const isPrivate2 = this.isPrivateName(key);
     const maybeQuestionTokenStartLoc = this.state.startLoc;
     this.parsePostMemberNameModifiers(publicMember);
     if (this.isClassMethod()) {
       method.kind = "method";
-      if (isPrivate) {
+      if (isPrivate2) {
         this.pushClassPrivateMethod(classBody, privateMethod, false, false);
         return;
       }
@@ -65757,7 +65850,7 @@ var StatementParser = class extends ExpressionParser {
       }
       this.pushClassMethod(classBody, publicMethod, false, false, isConstructor, allowsDirectSuper);
     } else if (this.isClassProperty()) {
-      if (isPrivate) {
+      if (isPrivate2) {
         this.pushClassPrivateProperty(classBody, privateProp);
       } else {
         this.pushClassProperty(classBody, publicProp);
@@ -65769,10 +65862,10 @@ var StatementParser = class extends ExpressionParser {
         this.unexpected(maybeQuestionTokenStartLoc);
       }
       method.kind = "method";
-      const isPrivate2 = this.match(137);
+      const isPrivate3 = this.match(137);
       this.parseClassElementName(method);
       this.parsePostMemberNameModifiers(publicMember);
-      if (isPrivate2) {
+      if (isPrivate3) {
         this.pushClassPrivateMethod(classBody, privateMethod, isGenerator, true);
       } else {
         if (this.isNonstaticConstructor(publicMethod)) {
@@ -65783,9 +65876,9 @@ var StatementParser = class extends ExpressionParser {
     } else if ((maybeContextualKw === "get" || maybeContextualKw === "set") && !(this.match(51) && this.isLineTerminator())) {
       this.resetPreviousNodeTrailingComments(key);
       method.kind = maybeContextualKw;
-      const isPrivate2 = this.match(137);
+      const isPrivate3 = this.match(137);
       this.parseClassElementName(publicMethod);
-      if (isPrivate2) {
+      if (isPrivate3) {
         this.pushClassPrivateMethod(classBody, privateMethod, false, false);
       } else {
         if (this.isNonstaticConstructor(publicMethod)) {
@@ -65797,11 +65890,11 @@ var StatementParser = class extends ExpressionParser {
     } else if (maybeContextualKw === "accessor" && !this.isLineTerminator()) {
       this.expectPlugin("decoratorAutoAccessors");
       this.resetPreviousNodeTrailingComments(key);
-      const isPrivate2 = this.match(137);
+      const isPrivate3 = this.match(137);
       this.parseClassElementName(publicProp);
-      this.pushClassAccessorProperty(classBody, accessorProp, isPrivate2);
+      this.pushClassAccessorProperty(classBody, accessorProp, isPrivate3);
     } else if (this.isLineTerminator()) {
-      if (isPrivate) {
+      if (isPrivate2) {
         this.pushClassPrivateProperty(classBody, privateProp);
       } else {
         this.pushClassProperty(classBody, publicProp);
@@ -65856,13 +65949,13 @@ var StatementParser = class extends ExpressionParser {
     classBody.body.push(node2);
     this.classScope.declarePrivateName(this.getPrivateNameSV(node2.key), 0, node2.key.start);
   }
-  pushClassAccessorProperty(classBody, prop, isPrivate) {
-    if (!isPrivate && !prop.computed && this.nameIsConstructor(prop.key)) {
+  pushClassAccessorProperty(classBody, prop, isPrivate2) {
+    if (!isPrivate2 && !prop.computed && this.nameIsConstructor(prop.key)) {
       this.raise(Errors.ConstructorClassField, prop.key);
     }
     const node2 = this.parseClassAccessorProperty(prop);
     classBody.body.push(node2);
-    if (isPrivate) {
+    if (isPrivate2) {
       this.classScope.declarePrivateName(this.getPrivateNameSV(node2.key), 0, node2.key.start);
     }
   }
