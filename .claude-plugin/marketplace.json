@@ -9,7 +9,7 @@
       "name": "schemadock",
       "source": "./packages/claude-plugin",
       "description": "ER diagram & SQL migration risk: draw a database ER diagram from SQL, Prisma or Drizzle schemas, score migrations 0-100 for dropped columns, table locks and missing FK indexes, dry-run SQL in a SQL sandbox, make seed data. 100% local.",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "author": {
         "name": "Zhiyuan Vision",
         "email": "contact@zhiyuanv.com",
@@ -65,7 +65,7 @@
     }
   ],
   "metadata": {
-    "version": "0.1.15",
+    "version": "0.1.16",
     "description": "ER diagram & SQL migration risk: draw a database ER diagram from SQL, Prisma or Drizzle schemas, score migrations 0-100 for dropped columns, table locks and missing FK indexes, dry-run SQL in a SQL sandbox, make seed data. 100% local."
   }
 }
