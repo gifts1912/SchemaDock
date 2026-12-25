@@ -11,3 +11,5 @@ Draw a database ER diagram from SQL, Prisma or Drizzle schemas, check a SQL migr
 - Free without sign-in: unlimited schema inspection, ER diagrams and migration audits, plus SQL dry-runs and seed data for 3 different pieces of SQL or schemas. More dry-runs and seed data need Pro: ¥19.9 lifetime (7-day full refund) in mainland China or $5 lifetime (7-day full refund) elsewhere
 
 Homepage: https://zhiyuanv.com/schemadock.html
+
+To open it without a file, click “+” in the right sidebar and pick the **SchemaDock** card.
