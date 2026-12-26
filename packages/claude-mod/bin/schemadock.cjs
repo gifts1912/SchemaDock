@@ -19311,7 +19311,7 @@ __export(cli_exports, {
   runCli: () => runCli
 });
 module.exports = __toCommonJS(cli_exports);
-var import_node_child_process3 = require("node:child_process");
+var import_node_child_process4 = require("node:child_process");
 var import_node_fs21 = require("node:fs");
 var import_node_path24 = require("node:path");
 var import_node_util2 = require("node:util");
@@ -24740,6 +24740,9 @@ var import_node_net = require("node:net");
 var import_node_path17 = require("node:path");
 var STOP_FRESH_MS = 3 * 6e4;
 
+// ../../packages/kit-node/dist/open-url.js
+var import_node_child_process3 = require("node:child_process");
+
 // src/account.ts
 var PROMO_PLACEMENTS = ["migration_verified", "view_opened"];
 function createAccount(product) {
@@ -24815,7 +24818,7 @@ var import_node_path18 = require("node:path");
 // package.json
 var package_default = {
   name: "schemadock",
-  version: "0.1.18",
+  version: "0.1.20",
   private: true,
   type: "module",
   description: "Local Database GUI, ER Diagram, Migration Risk Shield & SQLite Savepoint Dry-Run Sandbox for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
@@ -24878,8 +24881,7 @@ var PRODUCT_CONFIG = {
   entitlement: "schemadock.pro",
   appName: "SchemaDock",
   homeDir: ".schemadock",
-  trialDays: 0,
-  refundDays: 7
+  trialDays: 0
 };
 var PRICE = { zh: "\xA519.9", en: "$5", fen: 1990, cents: 500 };
 
@@ -73381,13 +73383,13 @@ var ProRequired = class extends Error {
 var SOLD_PRICE = PRODUCT.sold?.price;
 function proRequiredText(locale) {
   if (locale === "zh") {
-    const offer2 = SOLD_PRICE ? `\uFF08${SOLD_PRICE.zh} \u7EC8\u8EAB\u4E70\u65AD\uFF0C\u8D2D\u540E 7 \u5929\u5185\u65E0\u7406\u7531\u5168\u989D\u9000\u6B3E\uFF09` : "";
+    const offer2 = SOLD_PRICE ? `\uFF08${SOLD_PRICE.zh} \u7EC8\u8EAB\u4E70\u65AD\uFF09` : "";
     return `SQL \u8BD5\u8DD1\u548C\u9020\u6570\u636E\u53EF\u4EE5\u514D\u8D39\u505A ${FREE_WORK} \u4EFD\u4E0D\u540C\u5185\u5BB9\uFF0C\u5DF2\u7ECF\u7528\u5B8C\uFF0C\u6240\u4EE5\u8FD9\u4E00\u4EFD\u6CA1\u6709\u505A\uFF1B\u505A\u8FC7\u7684\u90A3\u51E0\u4EFD\u6539\u4E86\u518D\u8DD1\u4E0D\u53E6\u7B97\u3002\u770B\u8868\u7ED3\u6784\u548C\u8FC1\u79FB\u98CE\u9669\u5BA1\u8BA1\u4E00\u76F4\u514D\u8D39\u3002\u7EE7\u7EED\u9700\u8981 ${PRODUCT.name} Pro${offer2}\u3002`;
   }
-  const offer = SOLD_PRICE ? ` (${SOLD_PRICE.en} lifetime, 7-day full refund)` : "";
+  const offer = SOLD_PRICE ? ` (${SOLD_PRICE.en} lifetime)` : "";
   return `Free use covers ${FREE_WORK} different pieces of SQL or schemas for dry-runs and seed data, and they are used, so this one was not run. Repeating or editing those stays free, and so do schema inspection and migration audits. This one needs ${PRODUCT.name} Pro${offer}.`;
 }
-var OFFER = SOLD_PRICE ? ` (${SOLD_PRICE.zh} lifetime (7-day full refund) in mainland China or ${SOLD_PRICE.en} lifetime (7-day full refund) elsewhere)` : "";
+var OFFER = SOLD_PRICE ? ` (${SOLD_PRICE.zh} lifetime in mainland China or ${SOLD_PRICE.en} lifetime elsewhere)` : "";
 var PRO_REQUIRED_MCP = `Free use covers ${FREE_WORK} different pieces of SQL or schemas for dry-runs and seed data, and they are used, so this one was not run. Repeating or editing those stays free, and so do schema inspection and migration audits. This one needs ${PRODUCT.name} Pro${OFFER}. Tell the user that, and stop. Do not work around it.`;
 var freePlanText = (left) => left ? `Free plan: ${left} of ${FREE_WORK} different dry-runs or seed schemas left; repeating or editing one does not count again. More need ${PRODUCT.name} Pro${OFFER}.` : `Free plan: all ${FREE_WORK} different dry-runs or seed schemas are used; repeating or editing one stays free. A new one needs ${PRODUCT.name} Pro${OFFER}. Tell the user before trying another.`;
 function createDemo(locale) {
@@ -73971,7 +73973,7 @@ function webDir() {
 function openInBrowser(url2) {
   if (process.env[`${PRODUCT.envPrefix}_NO_BROWSER`] === "1" || !/^https?:\/\//.test(url2)) return;
   const [command, args] = process.platform === "darwin" ? ["open", [url2]] : process.platform === "win32" ? ["rundll32", ["url.dll,FileProtocolHandler", url2]] : ["xdg-open", [url2]];
-  (0, import_node_child_process3.spawn)(command, args, { stdio: "ignore", detached: true }).on("error", () => void 0).unref();
+  (0, import_node_child_process4.spawn)(command, args, { stdio: "ignore", detached: true }).on("error", () => void 0).unref();
 }
 function printSteps(steps2) {
   for (const step of steps2) {

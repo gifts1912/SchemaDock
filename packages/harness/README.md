@@ -8,7 +8,7 @@ Draw a database ER diagram from SQL, Prisma or Drizzle schemas, check a SQL migr
 - **Test data**: `INSERT` statements in foreign-key order that respect enums, `CHECK`, lengths and unique columns
 
 - 100% local execution via Node.js built-in `node:sqlite` (zero cloud calls, zero native C++ addons)
-- Free without sign-in: unlimited schema inspection, ER diagrams and migration audits, plus SQL dry-runs and seed data for 3 different pieces of SQL or schemas. More dry-runs and seed data need Pro: ¥19.9 lifetime (7-day full refund) in mainland China or $5 lifetime (7-day full refund) elsewhere
+- Free without sign-in: unlimited schema inspection, ER diagrams and migration audits, plus SQL dry-runs and seed data for 3 different pieces of SQL or schemas. More dry-runs and seed data need Pro: ¥19.9 lifetime in mainland China or $5 lifetime elsewhere
 
 Homepage: https://zhiyuanv.com/schemadock.html
 
