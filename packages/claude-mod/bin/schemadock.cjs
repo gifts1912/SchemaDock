@@ -20786,11 +20786,12 @@ function assignExperiment(installId, experiment) {
 var PROMO_DONE_PLACEMENT = "task_done";
 var PROMO_VIEW_PLACEMENT = "view_opened";
 var PROMO_WELCOME_PLACEMENT = "first_open";
+var PROMO_PAYWALL_PLACEMENT = "paywall";
 var PROMO_TOOLS_PLACEMENT = "tools_menu";
 function promoPlacementNames(placement) {
   if (!placement)
     return [];
-  return placement === PROMO_VIEW_PLACEMENT || placement === PROMO_WELCOME_PLACEMENT || placement === PROMO_TOOLS_PLACEMENT || placement === PROMO_DONE_PLACEMENT ? [placement] : [placement, PROMO_DONE_PLACEMENT];
+  return placement === PROMO_VIEW_PLACEMENT || placement === PROMO_WELCOME_PLACEMENT || placement === PROMO_PAYWALL_PLACEMENT || placement === PROMO_TOOLS_PLACEMENT || placement === PROMO_DONE_PLACEMENT ? [placement] : [placement, PROMO_DONE_PLACEMENT];
 }
 function promoViewWaitMs(rules, seenMs) {
   const delayMs = Math.max(PROMO_FLOORS.viewDelaySeconds, rules?.viewDelaySeconds ?? 0) * 1e3;
@@ -20804,7 +20805,7 @@ function eligible(item, pick2) {
     return false;
   if (item.placements && !promoPlacementNames(pick2.placement).some((name) => item.placements.includes(name)))
     return false;
-  if (!item.placements && (pick2.explicitPlacement || pick2.placement === PROMO_VIEW_PLACEMENT || pick2.placement === PROMO_WELCOME_PLACEMENT))
+  if (!item.placements && (pick2.explicitPlacement || pick2.placement === PROMO_PAYWALL_PLACEMENT || pick2.placement === PROMO_VIEW_PLACEMENT || pick2.placement === PROMO_WELCOME_PLACEMENT))
     return false;
   if (item.forms && !item.forms.includes(pick2.form))
     return false;
@@ -20886,7 +20887,7 @@ function pickPromoTools(pick2) {
   if (state.disabled)
     return [];
   const apps = /* @__PURE__ */ new Set();
-  return pick2.items.filter((item) => item.placements?.includes(PROMO_TOOLS_PLACEMENT) && item.app !== pick2.self && !pick2.isInstalled(item.app) && !state.apps?.[item.app] && !(item.startsAt && Date.parse(item.startsAt) > now) && !(item.endsAt && Date.parse(item.endsAt) <= now)).sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0)).filter((item) => !apps.has(item.app) && apps.add(item.app)).slice(0, 5).map((item) => withVariant(item, void 0, PROMO_TOOLS_PLACEMENT));
+  return pick2.items.filter((item) => item.placements?.includes(PROMO_TOOLS_PLACEMENT) && item.app !== pick2.self && !pick2.isInstalled(item.app) && !state.apps?.[item.app] && !(item.startsAt && Date.parse(item.startsAt) > now) && !(item.endsAt && Date.parse(item.endsAt) <= now)).sort((a, b) => Number(b.app === "zhiyuanv") - Number(a.app === "zhiyuanv") || (b.priority ?? 0) - (a.priority ?? 0)).filter((item) => !apps.has(item.app) && apps.add(item.app)).slice(0, 5).map((item) => withVariant(item, void 0, PROMO_TOOLS_PLACEMENT));
 }
 function applyPromoEvent(state, id2, event, form, now, app) {
   const seen = state.items[id2] ?? { shows: 0 };
@@ -20941,23 +20942,32 @@ function notePromoUse(state, app, now) {
 
 // ../../packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
+  { id: "actioninbox", name: "ActionInbox", homeDir: ".actioninbox" },
   { id: "aigccheck", name: "AigcCheck", homeDir: ".aigccheck" },
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
+  { id: "batchdoc", name: "BatchDoc", homeDir: ".batchdoc" },
   { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
   { id: "briefcheck", name: "BriefCheck", homeDir: ".briefcheck" },
   { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
+  { id: "collectcheck", name: "CollectCheck", homeDir: ".collectcheck" },
   { id: "copyreg", name: "CopyReg", homeDir: ".copyreg" },
   { id: "crosspost", name: "CrossPost", homeDir: ".crosspost" },
   { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
+  { id: "dataproof", name: "DataProof", homeDir: ".dataproof" },
   { id: "defensedeck", name: "DefenseDeck", homeDir: ".defensedeck" },
   { id: "demoredo", name: "DemoRedo", homeDir: ".demoredo" },
+  { id: "diskradar", name: "DiskRadar", homeDir: ".diskradar" },
   { id: "docpeek", name: "DocPeek", homeDir: ".docpeek" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
+  { id: "dossierkit", name: "DossierKit", homeDir: ".dossierkit" },
   { id: "dubquill", name: "DubQuill", homeDir: ".dubquill" },
   { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
   { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
   { id: "gradenote", name: "GradeNote", homeDir: ".gradenote" },
+  { id: "grantbudget", name: "GrantBudget", homeDir: ".grantbudget" },
+  { id: "grantproof", name: "GrantProof", homeDir: ".grantproof" },
+  { id: "granttrack", name: "GrantTrack", homeDir: ".granttrack" },
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
   { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
@@ -20977,13 +20987,18 @@ var GENERATED_PRODUCTS = [
   { id: "postguard", name: "PostGuard", homeDir: ".postguard" },
   { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
   { id: "redmast", name: "RedMast", homeDir: ".redmast" },
+  { id: "researchmap", name: "ResearchMap", homeDir: ".researchmap" },
+  { id: "revisioncheck", name: "RevisionCheck", homeDir: ".revisioncheck" },
+  { id: "runwatch", name: "RunWatch", homeDir: ".runwatch" },
   { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
   { id: "scorelens", name: "ScoreLens", homeDir: ".scorelens" },
   { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
   { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
+  { id: "statproof", name: "StatProof", homeDir: ".statproof" },
   { id: "subquill", name: "SubQuill", homeDir: ".subquill" },
   { id: "thesisfit", name: "ThesisFit", homeDir: ".thesisfit" },
   { id: "tokenlid", name: "TokenLid", homeDir: ".tokenlid" },
+  { id: "toolscope", name: "ToolScope", homeDir: ".toolscope" },
   { id: "undovault", name: "UndoVault", homeDir: ".undovault" },
   { id: "warmpass", name: "WarmPass", homeDir: ".warmpass" },
   { id: "welayout", name: "WeLayout", homeDir: ".welayout" },
@@ -22030,6 +22045,21 @@ function doNotTrack() {
   const v = (process.env.DO_NOT_TRACK ?? "").trim().toLowerCase();
   return v !== "" && v !== "0" && v !== "false";
 }
+var withoutPicture = (item) => {
+  const { image: _image, imageRatio: _ratio, ...plain } = item;
+  return plain;
+};
+function offlineDirectory(locale) {
+  const zh = locale === "zh";
+  return [{
+    app: "zhiyuanv",
+    id: "zhiyuanv-directory",
+    placements: ["tools_menu"],
+    title: zh ? "\u667A\u5143\u89C6\u754C \xB7 \u4EA7\u54C1\u5B98\u7F51" : "ZhiyuanV \xB7 Product directory",
+    body: zh ? "\u6D4F\u89C8\u5168\u90E8\u5DE5\u5177\u3001\u5B89\u88C5\u8BF4\u660E\u4E0E\u4F7F\u7528\u6307\u5357\u3002" : "Browse tools, installation instructions and guides.",
+    url: "https://www.zhiyuanv.com/software.html" + (zh ? "" : "?lang=en")
+  }];
+}
 function createPromoKit(config3) {
   const env2 = (name) => process.env[`${config3.envPrefix}_${name}`];
   const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path14.join)(env2("HOME"), "yunfan") : (0, import_node_path14.join)((0, import_node_os5.homedir)(), ".yunfan"));
@@ -22171,6 +22201,8 @@ function createPromoKit(config3) {
     const version2 = request.version ?? config3.version;
     if (version2)
       q.set("v", version2);
+    if (request.placement === PROMO_PAYWALL_PLACEMENT)
+      q.set("placement", request.placement);
     q.set("caps", request.form === "inline" ? "inline,image" : "popup,image");
     return q;
   }
@@ -22182,7 +22214,9 @@ function createPromoKit(config3) {
     const valid = cached2 && typeof cached2.at === "number" && cached2.manifest && parsePromoManifest({ ...cached2.manifest, schema: 2, campaigns: cached2.manifest.items, policy: cached2.manifest.rules });
     const now = Date.now();
     const age = valid ? now - Math.min(cached2.at, now) : Infinity;
-    if (valid && age < valid.ttlSeconds * 1e3)
+    const paywall = request.placement === PROMO_PAYWALL_PLACEMENT;
+    const revalidate = paywall || request.tier === "pro" && request.placement === PROMO_TOOLS_PLACEMENT;
+    if (!revalidate && valid && age < valid.ttlSeconds * 1e3)
       return valid;
     const offline = !origin_ || feedOff(request.host) || (failedUntil.get(key) ?? 0) > now;
     if (!offline) {
@@ -22190,6 +22224,8 @@ function createPromoKit(config3) {
         const url2 = new URL("/billing/v1/promo/manifest", origin_);
         url2.search = params.toString();
         const headers = {};
+        if (revalidate)
+          headers["cache-control"] = "no-cache";
         if (valid && cached2.revision)
           headers["if-none-match"] = `"${cached2.revision}"`;
         const response = await fetch(url2, { redirect: "error", headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
@@ -22208,7 +22244,7 @@ function createPromoKit(config3) {
       }
       failedUntil.set(key, now + RETRY_AFTER_FAILURE_MS);
     }
-    return valid && age < MAX_STALE_MS ? valid : void 0;
+    return !paywall && valid && age < MAX_STALE_MS ? valid : void 0;
   }
   function loadQueue() {
     if (!queue) {
@@ -22292,7 +22328,7 @@ function createPromoKit(config3) {
   async function current(request) {
     const file2 = env2("PROMO_MANIFEST_FILE");
     const found = file2 ? parsePromoManifest(readJson2(file2)) : await manifest(request, request.origin);
-    if (found && !file2)
+    if (found && !file2 && !config3.standaloneMenu)
       warmImages(found);
     return found;
   }
@@ -22329,11 +22365,16 @@ function createPromoKit(config3) {
     },
     async tools(request) {
       try {
-        met(request);
-        const state = readState();
+        if (!config3.standaloneMenu)
+          met(request);
+        const state = config3.standaloneMenu ? readPromoState(readJson2(stateFile())) : readState();
         if (state.disabled)
           return [];
-        const live = await current({ ...request, completed: 0 });
+        const live = await current({ ...request, completed: 0, placement: PROMO_TOOLS_PLACEMENT });
+        if (config3.standaloneMenu) {
+          const items2 = live?.items ?? offlineDirectory(request.locale);
+          return pickPromoTools({ items: items2, state, self: config3.app, isInstalled, now: Date.now() }).map(withoutPicture);
+        }
         if (!live)
           return void 0;
         const items = await Promise.all(pickPromoTools({ items: live.items, state, self: config3.app, isInstalled, now: Date.now() }).map((item) => inlineImage(iconOnly(item))));
@@ -22355,10 +22396,13 @@ function createPromoKit(config3) {
           return void 0;
         const debug = env2("PROMO_DEBUG") === "1";
         const live = await current(request);
+        const paywall = request.placement === PROMO_PAYWALL_PLACEMENT;
+        if (paywall && !live?.enabled)
+          return void 0;
         const fallback = typeof config3.fallback === "function" ? config3.fallback(request.locale) : config3.fallback ?? [];
         const items = live ? live.items : sanitizePromoItems(fallback);
         const rules = live?.rules ?? PROMO_RULES;
-        const preview = previewItem(items);
+        const preview = paywall ? void 0 : previewItem(items);
         if (preview) {
           const item2 = await inlineImage(iconOnly({ ...preview, placement: request.placement }));
           picked.set(item2.id, { item: item2, form: request.form });
@@ -23094,7 +23138,8 @@ function applyEntitlement(ctx, state) {
     ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
   else
     delete ctx.subscription;
-  ctx.expired = connected && !active && state.expired === true && state.entitlement === ctx.kit.config.entitlement;
+  const pastExpiry = Number.isFinite(expiresAt) && expiresAt <= Date.now();
+  ctx.expired = connected && !active && (state.expired === true || pastExpiry) && state.entitlement === ctx.kit.config.entitlement;
   const refundUntil = typeof state.refundEligibleUntil === "string" ? Date.parse(state.refundEligibleUntil) : NaN;
   if ((active || ctx.pieces.length) && !ctx.subscription?.renews && Number.isFinite(refundUntil) && refundUntil > Date.now())
     ctx.refundEligibleUntil = refundUntil;
@@ -24209,11 +24254,14 @@ async function answerPromoAsk(context, ask) {
     if (ask.tools === true)
       return { item: null, tools: await kit.tools({ form: "inline", tier, locale, host, origin }) };
     const placement = typeof ask.placement === "string" ? ask.placement : context.placements[0];
-    if (placement === void 0 || placement !== PROMO_WELCOME_PLACEMENT && !context.placements.includes(placement))
+    const paywall = placement === PROMO_PAYWALL_PLACEMENT;
+    if (paywall && tier !== "trial")
+      return { item: null };
+    if (placement === void 0 || !paywall && placement !== PROMO_WELCOME_PLACEMENT && !context.placements.includes(placement))
       return { item: null };
     if (context.welcome && !await context.welcome(placement))
       return { item: null };
-    const form = context.form ?? promoFormOf(ask.form);
+    const form = paywall ? "inline" : context.form ?? promoFormOf(ask.form);
     if (placement === PROMO_VIEW_PLACEMENT && typeof ask.seenMs === "number" && Number.isFinite(ask.seenMs)) {
       const retryInMs = promoViewWaitMs(await kit.rules?.({ form, tier, locale, host, origin }), ask.seenMs);
       if (retryInMs > 0)
@@ -24556,6 +24604,8 @@ data: ${JSON.stringify(shown)}
         if (!binding.service || promo.enabled && !await promo.enabled(binding, request, tools ? void 0 : text2(body.placement) || void 0))
           return tools ? { tools: [] } : { item: null };
         const state = await present(await binding.service.state(), binding, request);
+        if (!tools && body.placement === "paywall" && (binding.account !== "purchase" || state.pro))
+          return { item: null };
         const reply = await answerPromoAsk({
           kit: promo.kit,
           placements: promo.placements,
@@ -24740,6 +24790,9 @@ function builtInDemos(demos, options = {}) {
   };
 }
 
+// ../../packages/kit-node/dist/viewer-account.js
+var import_promises3 = require("node:fs/promises");
+
 // ../../packages/kit-node/dist/use-scope.js
 var import_node_fs13 = require("node:fs");
 var import_node_os8 = require("node:os");
@@ -24831,7 +24884,7 @@ var import_node_path18 = require("node:path");
 // package.json
 var package_default = {
   name: "schemadock",
-  version: "0.1.21",
+  version: "0.1.22",
   private: true,
   type: "module",
   description: "Local Database GUI, ER Diagram, Migration Risk Shield & SQLite Savepoint Dry-Run Sandbox for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
