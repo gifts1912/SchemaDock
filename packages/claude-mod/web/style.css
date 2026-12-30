@@ -198,7 +198,7 @@ textarea {
 .er-mark { fill: none; stroke: var(--sd-edge); stroke-width: 1.5; }
 .er-table { cursor: pointer; outline: none; }
 .er-table, .er-edge { transition: opacity 0.12s; }
-.er-table:focus-visible .er-box, .er-active .er-box, .er-match .er-box { stroke: var(--sd-accent); stroke-width: 2.5; }
+.er-table:focus-within .er-box, .er-active .er-box, .er-match .er-box { stroke: var(--sd-accent); stroke-width: 2.5; }
 .er-more:focus-visible { outline: 2px solid var(--sd-accent); }
 .er-focused .er-table:not(.er-near) { opacity: 0.28; }
 .er-focused .er-edge:not(.er-near) { opacity: 0.12; }
@@ -346,6 +346,9 @@ textarea.dropping { outline: 2px dashed var(--ui-primary); }
 }
 
 ::placeholder { color: var(--ui-muted); opacity: 1; }
+
+.er-table { cursor: grab; touch-action: none; user-select: none; }
+.er-table:active {cursor: grabbing;}
 
 /*
  * Account button, account panel, upgrade dialog, email sign-in form and payment view.
